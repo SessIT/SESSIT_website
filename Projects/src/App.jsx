@@ -1,16 +1,12 @@
 import { Routes, Route } from "react-router-dom";
-
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Dashboardbak from "./pages/Dashboardbak";
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
     <Routes>
-      {/* Default */}
-      <Route path="/" element={<Login />} />
-      <Route path="/home" element={<Dashboard />} />
-      <Route path="/homebak" element={<Dashboardbak />} />
+      <Route path="/" element={<Home />} /> 
+      <Route path="/contact" element={<Contact />} />     
     </Routes>
   );
 }
