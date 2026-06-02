@@ -31,7 +31,7 @@ export default function MarqueeBanner() {
   return (
     <div
       style={{
-        fontFamily: "'Archivo', sans-serif",
+        fontFamily: "'Inter', 'Syne', sans-serif",
         width: "100%",
         overflow: "hidden",
         padding: "40px 0",
@@ -40,7 +40,7 @@ export default function MarqueeBanner() {
       }}
     >
       <link
-        href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&display=swap"
         rel="stylesheet"
       />
 

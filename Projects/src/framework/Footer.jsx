@@ -29,7 +29,7 @@ export default function Footer() {
       style={{
         background: "linear-gradient(135deg,#0a5c50 0%,#0d6b5e 40%,#0b7060 100%)",
         minHeight: 580,
-        fontFamily: "'Inter','Segoe UI',sans-serif",
+        fontFamily: "'Inter','Syne',sans-serif",
       }}
     >
       {/* ── dark diagonal polygon — left side ── */}
@@ -56,7 +56,7 @@ export default function Footer() {
           zIndex: 2,
         }}
       >
-        ESTABLISHED IN 2015
+        ESTABLISHED IN 2025
       </div>
 
       {/* ══════════════════════════════════

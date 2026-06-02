@@ -103,7 +103,11 @@ export default function ContactUs() {
 
   return (
     <section className="relative min-h-screen overflow-hidden  text-white"
-             style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+             style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", fontFamily: "'Inter', 'Syne', sans-serif" }}>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet"
+      />
       <div className="absolute inset-0">
         <div className="absolute -top-32 -left-32 h-[520px] w-[520px] rounded-full bg-[#00D4FF]/20 blur-[150px]" />
         <div className="absolute -bottom-32 -right-32 h-[520px] w-[520px] rounded-full bg-[#FF4D9D]/20 blur-[150px]" />

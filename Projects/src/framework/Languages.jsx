@@ -105,14 +105,14 @@ export default function Language() {
       <div className="relative z-10 px-4 mb-6 text-center">
         <h1
           className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", textShadow: "0 2px 20px rgba(0,0,0,0.15)" }}
+          style={{ fontFamily: "'Inter', 'Syne', sans-serif", textShadow: "0 2px 20px rgba(0,0,0,0.15)" }}
         >
           Build Whatever You Want,
         </h1>
         <h2
           className="mt-1 text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl"
           style={{
-            fontFamily: "'Segoe UI', system-ui, sans-serif",
+            fontFamily: "'Inter', 'Syne', sans-serif",
             color: "rgba(255,255,255,0.75)",
           }}
         >

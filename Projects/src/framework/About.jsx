@@ -1,23 +1,17 @@
 import { useState, useEffect } from "react";
 
-const testimonials = [
+const departments = [
   {
-    title: "Amazing Support",
-    body: "Been working with DesignTork for almost 2 years now and I consider them my design team. They are amazing, care a lot, adapt quickly to my needs, and I love the fact that I have unlimited revision until I'm 100% satisfied.",
-    name: "Joy N.",
-    role: "Founder – Vivarays",
+    title: "Manufacturing & Products",
+    body: "Comprehensive manufacturing solutions, industrial products, production support, and quality-driven delivery for diverse industries.",
   },
   {
-    title: "Great service",
-    body: "The DesignTork team is adaptable and professional in their communication. They are knowledgeable in web site design which is what we used them for.",
-    name: "Richard O.",
-    role: "Owner – Spiritual Quest",
+    title: "PLC Programming",
+    body: "Advanced PLC programming, industrial automation, HMI development, SCADA integration, and machine control systems.",
   },
   {
-    title: "An Invaluable Partner",
-    body: "Design Tork has been an invaluable partner to our business, making a huge positive impact over the years. Their creativity and professionalism set them apart, and we look forward to continuing this fruitful collaboration indefinitely. Grateful for their outstanding work and excited for the future together!",
-    name: "Rubion M.",
-    role: "Business Owner",
+    title: "Product Design",
+    body: "Innovative product design services including concept development, 3D modeling, prototyping, and engineering solutions.",
   },
 ];
 
@@ -31,11 +25,12 @@ export default function HeroSection() {
 
   // Auto-advance testimonials
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  const interval = setInterval(() => {
+    setCurrent((prev) => (prev + 1) % departments.length);
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, []);
 
   // Typing animation
   useEffect(() => {
@@ -56,13 +51,13 @@ export default function HeroSection() {
 
   return (
     <div
-      style={{ fontFamily: "'Archivo', sans-serif",
+      style={{ fontFamily: "'Inter', 'Syne', sans-serif",
         background: "linear-gradient(180deg, #d5c5ff 10%, #d5c5ff 25%, #f0e6ff 55%, #ffffff 100%)",
        }}
       className="flex items-center justify-center w-full px-4 py-8 "
     >
       <link
-        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&display=swap"
         rel="stylesheet"
       />
 
@@ -144,9 +139,13 @@ export default function HeroSection() {
         </div>
 
         {/* RIGHT CARD – Testimonials */}
+        {/* RIGHT CARD – Other Departments */}
         <div
-          className="relative flex flex-col justify-between w-full p-8 overflow-hidden md:w-80 lg:w-96 rounded-2xl"
-          style={{ background: "#1a2332", minHeight: "320px" }}
+          className="relative flex flex-col justify-between w-full p-10 overflow-hidden md:w-[420px] lg:w-[460px] rounded-2xl"
+          style={{
+            background: "#1a2332",
+            minHeight: "420px",
+          }}
         >
           {/* Grid overlay */}
           <div
@@ -159,28 +158,45 @@ export default function HeroSection() {
           />
 
           <div className="relative z-10 flex flex-col justify-between h-full">
-            {/* Testimonial content */}
             <div>
-              <h3 className="mb-4 text-lg font-bold text-white" style={{ lineHeight: "24px" }}>
-                {testimonials[current].title}
+              <span
+                className="inline-block px-4 py-2 mb-5 text-xs font-bold tracking-widest text-white uppercase rounded-full"
+                style={{
+                  background: "rgba(255,255,255,0.08)",
+                }}
+              >
+                Other Departments
+              </span>
+
+              <h3
+                className="mb-5 text-3xl font-bold text-white"
+                style={{ lineHeight: "38px" }}
+              >
+                {departments[current].title}
               </h3>
+
               <div className="min-h-[140px]">
-                <p className="text-sm leading-relaxed text-gray-300" style={{ color: "#D2D7DD" }}>
-                  {testimonials[current].body}
+                <p
+                  className="text-base leading-relaxed"
+                  style={{ color: "#D2D7DD" }}
+                >
+                  {departments[current].body}
                 </p>
               </div>
             </div>
 
-            {/* Author */}
-            <div className="mt-6">
-              <p className="text-sm font-bold text-white">{testimonials[current].name}</p>
-              <p className="text-sm mt-0.5" style={{ color: "#8E9AA7" }}>
-                {testimonials[current].role}
-              </p>
+            <div>
+              <a
+                href="https://sess.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-8 py-3 text-sm font-bold tracking-widest text-gray-900 uppercase transition-all bg-white rounded-md hover:bg-gray-100"
+              >
+                Learn More
+              </a>
 
-              {/* Dots */}
-              <div className="flex gap-2 mt-5">
-                {testimonials.map((_, i) => (
+              <div className="flex gap-2 mt-8">
+                {departments.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setCurrent(i)}

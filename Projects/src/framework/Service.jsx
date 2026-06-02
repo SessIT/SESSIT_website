@@ -1135,7 +1135,7 @@ export default function ExpertiseServices() {
         });
         setAnimIn(true);
       }, 420);
-    }, 30000);
+    }, 4000);
   };
 
   useEffect(() => {
@@ -1193,7 +1193,7 @@ export default function ExpertiseServices() {
           writingMode: "vertical-rl", transform: "translateY(-50%) rotate(180deg)",
         }}>
           <span style={{ color: "rgba(255,255,255,0.18)", fontSize: 9, fontWeight: 700, letterSpacing: "0.4em", textTransform: "uppercase" }}>
-            ESTABLISHED IN 2015
+            ESTABLISHED IN 2025
           </span>
         </div>
 
@@ -1252,7 +1252,7 @@ export default function ExpertiseServices() {
             <div
               key={`illus-${active}`}
               className={animIn ? "anim-in" : "anim-out"}
-              style={{ width: "100%", height: 310, position: "relative" }}
+              style={{ width: "100%", height: 370, position: "relative" }}
             >
               <Illustration />
             </div>

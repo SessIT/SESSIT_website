@@ -44,6 +44,7 @@ className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
             <a
               href="tel:+917548873688"
               className="flex items-center gap-2 text-sm font-semibold text-white transition-opacity hover:opacity-80"
+              style={{ fontFamily: "'Inter', 'Syne', sans-serif" }}
             >
               {/* Phone icon */}
               <span className="flex items-center justify-center border-2 border-white rounded-full w-7 h-7">
