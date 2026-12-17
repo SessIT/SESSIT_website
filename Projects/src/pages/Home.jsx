@@ -1,12 +1,13 @@
-  import React from "react";
+  import React, { useEffect } from "react";
   import Header from "../framework/Header";
   import Hero from "../framework/Hero";
   import About from "../framework/About";
   import Services from "../framework/Service";
-  import MarqueeBanner from "../framework/MarqueeBanner";
   import Languages from "../framework/Languages";
   import Footer from "../framework/Footer";
   import Workflow from "../framework/Workflow";
+  import Faq from "../framework/Faq";
+  import SessGroup from "../framework/SessGroup";
 
   // const BUBBLES = Array.from({ length: 22 }, (_, i) => ({
   //   id: i,
@@ -120,6 +121,32 @@
   // );
 
   const Home = () => {
+    useEffect(() => {
+      document.title = "SESS IT | AI Agents, ERP Software & Web Development in Chennai";
+    }, []);
+
+    useEffect(() => {
+      const targets = document.querySelectorAll("main > section, main > div");
+      if (!targets.length) return;
+
+      targets.forEach((target) => target.classList.add("reveal-ready"));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px" }
+      );
+
+      targets.forEach((target) => observer.observe(target));
+      return () => observer.disconnect();
+    }, []);
+
     return (
       <>
         {/* <BubbleLayer /> */}
@@ -130,11 +157,12 @@
         style={{ position: "relative", zIndex: 1 }}
         >
           <Hero />
-          <About />
-          <MarqueeBanner />
-          <Services />
+          <div id="about"><About /></div>
+          <div id="services"><Services /></div>
           <Languages />
-          <Workflow />
+          <div id="process"><Workflow /></div>
+          <Faq />
+          <SessGroup />
         </main>
 
         <Footer />

@@ -1,582 +1,215 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  User,
-  Briefcase,
-  MessageSquare,
-  CheckCircle,
-  AlertCircle,
-  Linkedin,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-  Zap,
-  Rocket,
-  Globe2,
-  LockKeyhole,
-} from "lucide-react";
-import background from "../assets/backgroundimage.jpg"; // <- change this path easily
+import Header from "../framework/Header";
+import Footer from "../framework/Footer";
+import OfficeMap from "../framework/OfficeMap";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-export default function ContactUs() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
+const PHONE = "+91 75488 73688";
+const EMAIL = "itteam@sess.co.in";
+const WHATSAPP = "https://wa.me/917548873688";
+const MAP_URL = "https://maps.app.goo.gl/odS8uhexwdionRs16";
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    role: "",
-    phone: "",
-    purpose: "",
-    contactMethod: "Email",
-    subject: "",
-    message: "",
-  });
+const SERVICES = [
+  "AI Agents Development & Deployment",
+  "ERP Software & Implementation",
+  "Software Development",
+  "Web Design & Development",
+  "Mobile App Development",
+  "Digital Marketing & SEO",
+  "Bulk SMS & Email Marketing",
+  "Not sure yet",
+];
+const STARTS = ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"];
+const METHODS = ["WhatsApp", "Phone call", "Email"];
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+const EMPTY = { name: "", email: "", phone: "", service: "", start: "", contactMethod: "WhatsApp", message: "" };
 
-  const handleSubmit = async (e) => {
+const ic = (d) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const CHANNELS = [
+  { label: "Call us", value: PHONE, href: "tel:+917548873688", tone: "#38bdf8", icon: ic("M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z") },
+  { label: "WhatsApp", value: PHONE, href: WHATSAPP, tone: "#22c55e", external: true, icon: ic("M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.2A8 8 0 1 1 21 12Z") },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, tone: "#a78bfa", icon: ic("M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6Zm0 1 10 7 10-7") },
+  { label: "Office", value: "Iyyappanthangal, Chennai", href: MAP_URL, tone: "#f472b6", external: true, icon: ic("M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z") },
+];
+
+const NEXT = [
+  { t: "We read your message", d: "Our team looks at what you need." },
+  { t: "We call or WhatsApp you", d: "A short talk to understand your business." },
+  { t: "You get a clear plan", d: "Scope and a fixed monthly price. No contract." },
+];
+
+export default function Contact() {
+  const [form, setForm] = useState(EMPTY);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState(null); // "success" | "error" | null
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = "Contact SESS IT | AI, ERP & Software Company in Chennai";
+  }, []);
+
+  const set = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const pick = (name, value) => setForm((f) => ({ ...f, [name]: value }));
+
+  const submit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
+    setSending(true);
+    setStatus(null);
     try {
-      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-        throw new Error("EmailJS environment variables are missing");
-      }
-      
+      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) throw new Error("EmailJS environment variables are missing");
+      // Field names kept from the old form so the EmailJS template keeps working:
+      // role = service needed, purpose = when to start.
       await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          name: formData.name,
-          email: formData.email,
-          role: formData.role,
-          phone: formData.phone || "Not specified",
-          purpose: formData.purpose,
-          contactMethod: formData.contactMethod,
-          subject: formData.subject,
-          message: formData.message,
+          name: form.name,
+          email: form.email,
+          role: form.service,
+          phone: form.phone || "Not specified",
+          purpose: form.start || "Not specified",
+          contactMethod: form.contactMethod,
+          subject: `Website enquiry: ${form.service}`,
+          message: form.message,
         },
         PUBLIC_KEY
       );
-
-      setSubmitStatus("success");
-
-      setFormData({
-        name: "",
-        email: "",
-        role: "",
-        phone: "",
-        purpose: "",
-        contactMethod: "Email",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("EmailJS Error:", error);
-      setSubmitStatus("error");
+      setStatus("success");
+      setForm(EMPTY);
+    } catch (err) {
+      console.error("EmailJS Error:", err);
+      setStatus("error");
     } finally {
-      setIsSubmitting(false);
+      setSending(false);
     }
   };
 
-  const inputClass =
-    "w-full px-4 py-3.5 bg-transparent border border-white/30 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-[#00D4FF] focus:ring-2 focus:ring-[#00D4FF]/25 transition-all";
-
-  const labelClass = "text-sm font-semibold text-slate-300";
-
   return (
-    <section className="relative min-h-screen overflow-hidden  text-white"
-             style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", fontFamily: "'Inter', 'Syne', sans-serif" }}>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&display=swap"
-        rel="stylesheet"
-      />
-      <div className="absolute inset-0">
-        <div className="absolute -top-32 -left-32 h-[520px] w-[520px] rounded-full bg-[#00D4FF]/20 blur-[150px]" />
-        <div className="absolute -bottom-32 -right-32 h-[520px] w-[520px] rounded-full bg-[#FF4D9D]/20 blur-[150px]" />
-        <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7C3AED]/20 blur-[130px]" />
-      </div>
+    <>
+      <Header />
+      <main className="ag-ct">
+        <div className="ag-ct__aurora" aria-hidden="true"><span /><span /><span /></div>
+        <div className="ag-ct__dots" aria-hidden="true" />
 
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:70px_70px] opacity-20" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="mb-8">
-              <Link
-                to="/"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  rounded-full
-                  border
-                  border-[#00D4FF]/20
-                  bg-[#00D4FF]/10
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-[#00D4FF]
-                  backdrop-blur-md
-                  transition-all
-                  duration-300
-                  hover:bg-[#00D4FF]/20
-                  hover:border-[#00D4FF]/40
-                  hover:shadow-[0_0_20px_rgba(0,212,255,0.25)]
-                  hover:-translate-x-1
-                "
-              >
-                <ArrowLeft size={16} />
-                Back to Home
-              </Link>
-            </div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-4 py-2 text-sm font-semibold text-[#00D4FF]">
-              <Sparkles size={16} />
-              Digital-first collaboration starts here
-            </div>
-
-            <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Transform Ideas Into
-              <span className="block bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#FF4D9D] bg-clip-text text-transparent">
-                Digital Excellence
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">
-              Ready to discuss your project, explore collaboration opportunities,
-              or build the next-generation digital experience? Let’s start the
-              conversation.
+        <div className="ag-ct__inner">
+          {/* left: intro + ways to reach us */}
+          <div className="ag-ct__intro">
+            <p className="ag-eyebrow"><span className="ag-dot" /> Contact us</p>
+            <h1>Let&rsquo;s talk about <span className="ag-grad-text">your project.</span></h1>
+            <p className="ag-ct__lead">
+              Tell us what you need: an AI agent, ERP, software, a website, an app or marketing.
+              Our team in Chennai will get back to you.
             </p>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  icon: Zap,
-                  title: "Fast Response",
-                  value: "Average reply time under 12 hours",
-                  color: "#00D4FF",
-                },
-                {
-                  icon: Rocket,
-                  title: "Innovation First",
-                  value: "Modern, scalable digital solutions",
-                  color: "#FF4D9D",
-                },
-                {
-                  icon: Globe2,
-                  title: "Global Collaboration",
-                  value: "Available for remote partnerships",
-                  color: "#7C3AED",
-                },
-                {
-                  icon: LockKeyhole,
-                  title: "Trusted Partnership",
-                  value: "Secure, confidential communication",
-                  color: "#00E676",
-                },
-              ].map((item) => (
-                <motion.div
-                  key={item.title}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl shadow-[0_0_30px_rgba(0,212,255,0.05)]"
+            <div className="ag-ct__channels">
+              {CHANNELS.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  className="ag-ct__channel"
+                  style={{ "--tone": c.tone }}
+                  {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
                 >
-                  <div
-                    className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl"
-                    style={{
-                      background: `${item.color}18`,
-                      color: item.color,
-                    }}
-                  >
-                    <item.icon size={22} />
-                  </div>
-                  <h3 className="font-bold text-white">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">
-                    {item.value}
-                  </p>
-                </motion.div>
+                  <span className="ag-ct__channel-ic">{c.icon}</span>
+                  <span><small>{c.label}</small>{c.value}</span>
+                </a>
               ))}
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-                <Mail size={18} className="text-[#00D4FF]" />
-                <span className="text-sm text-slate-300">
-                  sessitteam@gmail.com
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-                <Phone size={18} className="text-[#FF4D9D]" />
-                <span className="text-sm text-slate-300">
-                  +91 98765 43210
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-                <MapPin size={18} className="text-[#7C3AED]" />
-                <span className="text-sm text-slate-300">Chennai, India</span>
-              </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-                <Clock size={18} className="text-[#00E676]" />
-                <span className="text-sm text-slate-300">
-                  Response within 24 hours
-                </span>
-              </div>
+            <div className="ag-ct__next">
+              <p className="ag-ct__next-title">What happens next</p>
+              <ol>
+                {NEXT.map((n, i) => (
+                  <li key={n.t} style={{ "--i": i }}>
+                    <b>{i + 1}</b>
+                    <span><strong>{n.t}</strong>{n.d}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75 }}
-            className="rounded-[32px] border border-white/10 bg-white/[0.06] p-6 shadow-[0_0_70px_rgba(0,212,255,0.16)] backdrop-blur-2xl sm:p-8"
-          >
-            <div className="mb-8">
-              <p className="text-sm font-bold uppercase tracking-wider text-[#00D4FF]">
-                Get In Touch
-              </p>
-              <h2 className="mt-2 text-3xl font-black text-white">
-                Start a Conversation
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-slate-400">
-                Whether you’re looking for a development partner, technical
-                consultation, project collaboration, or career opportunities,
-                we’d love to hear from you.
-              </p>
+          {/* right: the form */}
+          <form className="ag-ct__form" onSubmit={submit}>
+            <h2>Send us a message</h2>
+            <p className="ag-ct__form-sub">Fields marked * are required.</p>
+
+            <div className="ag-ct__row">
+              <label className="ag-ct__field">
+                <span>Your name *</span>
+                <input name="name" required value={form.name} onChange={set} placeholder="Your full name" autoComplete="name" />
+              </label>
+              <label className="ag-ct__field">
+                <span>Phone</span>
+                <input name="phone" type="tel" value={form.phone} onChange={set} placeholder="Your phone number" autoComplete="tel" />
+              </label>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label className={labelClass}>Full Name *</label>
-                  <div className="relative">
-                    <User
-                      className="absolute left-4 top-4 text-slate-500"
-                      size={18}
-                    />
-                    <input
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      className={`${inputClass} pl-11`}
-                    />
-                  </div>
-                </div>
+            <label className="ag-ct__field">
+              <span>Email *</span>
+              <input name="email" type="email" required value={form.email} onChange={set} placeholder="you@company.com" autoComplete="email" />
+            </label>
 
-                <div className="space-y-2">
-                  <label className={labelClass}>Email Address *</label>
-                  <div className="relative">
-                    <Mail
-                      className="absolute left-4 top-4 text-slate-500"
-                      size={18}
-                    />
-                    <input
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className={`${inputClass} pl-11`}
-                    />
-                  </div>
-                </div>
+            <label className="ag-ct__field">
+              <span>What do you need? *</span>
+              <select name="service" required value={form.service} onChange={set}>
+                <option value="" disabled>Choose a service</option>
+                {SERVICES.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </label>
+
+            <div className="ag-ct__field">
+              <span>When do you want to start?</span>
+              <div className="ag-ct__pills" role="radiogroup">
+                {STARTS.map((s) => (
+                  <button type="button" key={s} role="radio" aria-checked={form.start === s} className={form.start === s ? "is-on" : ""} onClick={() => pick("start", s)}>{s}</button>
+                ))}
               </div>
+            </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label className={labelClass}>Your Role *</label>
-                  <select
-                    name="role"
-                    required
-                    value={formData.role}
-                    onChange={handleChange}
-                    className={inputClass}
-                  >
-                    <option value="" disabled className="bg-[#050816]">
-                      Select your role
-                    </option>
-                    <option className="bg-[#050816]">HR / Recruiter</option>
-                    <option className="bg-[#050816]">
-                      Client / Business Owner
-                    </option>
-                    <option className="bg-[#050816]">
-                      Developer / Colleague
-                    </option>
-                    <option className="bg-[#050816]">Student</option>
-                    <option className="bg-[#050816]">
-                      Educator / Professor
-                    </option>
-                    <option className="bg-[#050816]">Freelancer</option>
-                    <option className="bg-[#050816]">
-                      Other Professional
-                    </option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className={labelClass}>Phone Number</label>
-                  <div className="relative">
-                    <Phone
-                      className="absolute left-4 top-4 text-slate-500"
-                      size={18}
-                    />
-                    <input
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 9876543210"
-                      className={`${inputClass} pl-11`}
-                    />
-                  </div>
-                </div>
+            <div className="ag-ct__field">
+              <span>How should we reach you?</span>
+              <div className="ag-ct__pills" role="radiogroup">
+                {METHODS.map((m) => (
+                  <button type="button" key={m} role="radio" aria-checked={form.contactMethod === m} className={form.contactMethod === m ? "is-on" : ""} onClick={() => pick("contactMethod", m)}>{m}</button>
+                ))}
               </div>
+            </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label className={labelClass}>Purpose *</label>
-                  <select
-                    name="purpose"
-                    required
-                    value={formData.purpose}
-                    onChange={handleChange}
-                    className={inputClass}
-                  >
-                    <option value="" disabled className="bg-[#050816]">
-                      Select purpose
-                    </option>
-                    <option className="bg-[#050816]">Job Opportunity</option>
-                    <option className="bg-[#050816]">
-                      Project Collaboration
-                    </option>
-                    <option className="bg-[#050816]">Freelance Work</option>
-                    <option className="bg-[#050816]">
-                      Technical Consultation
-                    </option>
-                    <option className="bg-[#050816]">Networking</option>
-                    <option className="bg-[#050816]">
-                      Mentorship / Guidance
-                    </option>
-                    <option className="bg-[#050816]">
-                      Feedback / Suggestions
-                    </option>
-                    <option className="bg-[#050816]">Other</option>
-                  </select>
-                </div>
+            <label className="ag-ct__field">
+              <span>Tell us about your business *</span>
+              <textarea name="message" rows="4" required value={form.message} onChange={set} placeholder="What does your business do, and what should we build or improve?" />
+            </label>
 
-                <div className="space-y-2">
-                  <label className={labelClass}>
-                    Preferred Contact Method *
-                  </label>
-                  <select
-                    name="contactMethod"
-                    required
-                    value={formData.contactMethod}
-                    onChange={handleChange}
-                    className={inputClass}
-                  >
-                    <option className="bg-[#050816]">Email</option>
-                    <option className="bg-[#050816]">WhatsApp</option>
-                    <option className="bg-[#050816]">Phone Call</option>
-                    <option className="bg-[#050816]">LinkedIn Message</option>
-                  </select>
-                </div>
-              </div>
+            <button type="submit" className="ag-btn ag-btn--accent ag-ct__send" disabled={sending}>
+              {sending ? "Sending…" : "Send message"}
+              <span className="ag-btn__icon" aria-hidden="true">{sending ? "…" : "↗"}</span>
+            </button>
 
-              <div className="space-y-2">
-                <label className={labelClass}>Subject *</label>
-                <div className="relative">
-                  <Briefcase
-                    className="absolute left-4 top-4 text-slate-500"
-                    size={18}
-                  />
-                  <input
-                    name="subject"
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Project Inquiry / Job Opportunity / Collaboration"
-                    className={`${inputClass} pl-11`}
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className={labelClass}>Message *</label>
-                <div className="relative">
-                  <MessageSquare
-                    className="absolute left-4 top-4 text-slate-500"
-                    size={18}
-                  />
-                  <textarea
-                    name="message"
-                    rows="5"
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell us about your project, opportunity, or inquiry in detail..."
-                    className={`${inputClass} resize-none pl-11`}
-                  />
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-[#00D4FF]/20 bg-[#00D4FF]/10 p-4">
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 text-[#00D4FF]" size={20} />
-                  <p className="text-sm leading-6 text-slate-300">
-                    All fields marked with * are required. We’ll respond using
-                    your preferred contact method within 24 hours.
-                  </p>
-                </div>
-              </div>
-
-             <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                whileHover={
-                  !isSubmitting
-                    ? {
-                        scale: 1.02,
-                        boxShadow: "0 0 55px rgba(0,149,255,0.45)",
-                      }
-                    : {}
-                }
-                whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                className="
-                  group
-                  relative
-                  w-full
-                  overflow-hidden
-                  rounded-xl
-                  bg-gradient-to-r
-                  from-[#00C6FF]
-                  via-[#0095FF]
-                  to-[#0066FF]
-                  px-6
-                  py-4
-                  font-bold
-                  text-white
-                  shadow-[0_12px_40px_rgba(0,149,255,0.35)]
-                  transition-all
-                  duration-300
-                  disabled:cursor-not-allowed
-                  disabled:opacity-60
-                "
-              >
-                <span className="relative z-10 inline-flex items-center justify-center gap-2">
-                  {isSubmitting ? (
-                    <>
-                      <svg
-                        className="h-5 w-5 animate-spin"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8v8H4z"
-                        />
-                      </svg>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <Send
-                        size={18}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                      />
-                    </>
-                  )}
-                </span>
-
-                <span
-                  className="
-                    absolute
-                    inset-0
-                    -translate-x-full
-                    bg-gradient-to-r
-                    from-[#0047FF]
-                    via-[#0066FF]
-                    to-[#00C6FF]
-                    transition-transform
-                    duration-500
-                    group-hover:translate-x-0
-                  "
-                />
-
-                <span
-                  className="
-                    absolute
-                    inset-0
-                    opacity-0
-                    group-hover:opacity-100
-                    transition-opacity
-                    duration-300
-                    bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.15),transparent_70%)]
-                  "
-                />
-              </motion.button>
-
-              {submitStatus === "success" && (
-                <div className="flex items-center gap-3 rounded-xl border border-[#00E676]/30 bg-[#00E676]/10 p-4 text-[#00E676]">
-                  <CheckCircle size={20} />
-                  <p className="text-sm font-semibold">
-                    Message sent successfully!
-                  </p>
-                </div>
-              )}
-
-              {submitStatus === "error" && (
-                <div className="flex items-center gap-3 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-red-300">
-                  <AlertCircle size={20} />
-                  <p className="text-sm font-semibold">
-                    Something went wrong. Please try again.
-                  </p>
-                </div>
-              )}
-            </form>
-          </motion.div>
+            {status === "success" && <p className="ag-ct__msg is-ok">✓ Thank you! Your message has been sent. We will contact you soon.</p>}
+            {status === "error" && (
+              <p className="ag-ct__msg is-err">
+                Sorry, the message could not be sent. Please try again or{" "}
+                <a href={WHATSAPP} target="_blank" rel="noreferrer">message us on WhatsApp</a>.
+              </p>
+            )}
+          </form>
         </div>
-      </div>
-    </section>
+
+        <div className="ag-ct__map">
+          <OfficeMap />
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }
