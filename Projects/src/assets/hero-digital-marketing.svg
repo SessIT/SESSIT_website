@@ -1,0 +1,49 @@
+<svg width="640" height="600" viewBox="-20 -40 640 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="dmShadow" x="-20%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="22" dy="34" stdDeviation="26" flood-color="#2D4F73" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="dmRibbon" x1="440" y1="120" x2="600" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5FF80"/>
+      <stop offset="1" stop-color="#177FE0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tile -->
+  <g transform="rotate(8 290 280)" filter="url(#dmShadow)">
+    <rect x="70" y="60" width="440" height="440" rx="34" fill="#5FD98A"/>
+    <rect x="63" y="53" width="454" height="454" rx="40" stroke="#FFFFFF" stroke-width="13"/>
+  </g>
+
+  <g transform="rotate(8 290 280)">
+    <!-- hanging hole + ribbon -->
+    <circle cx="456" cy="116" r="19" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M456 116 C 520 80, 570 60, 600 50" stroke="url(#dmRibbon)" stroke-width="40" stroke-linecap="round"/>
+
+    <!-- megaphone: glow layer -->
+    <g stroke="#E5FF80" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="#E5FF80">
+      <path d="M196 206 L236 206 L330 152 L330 312 L236 258 L196 258 Z"/>
+      <path d="M220 258 L238 312 L264 312 L252 262 Z"/>
+    </g>
+
+    <!-- megaphone: outline -->
+    <g stroke="#1D334A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M196 206 L236 206 L330 152 L330 312 L236 258 L196 258 Z"/>
+      <path d="M236 206 V258"/>
+      <path d="M220 258 L238 312 L264 312 L252 262"/>
+      <!-- sound waves -->
+      <path d="M352 204 Q366 232 352 260"/>
+      <path d="M372 186 Q396 232 372 278"/>
+      <!-- small growth arrow -->
+      <path d="M384 150 L414 120 M398 120 H414 V136"/>
+    </g>
+
+    <!-- label -->
+    <text x="290" y="412" text-anchor="middle" fill="#1D334A"
+          font-family="'Arial Black', 'Arial', sans-serif" font-weight="900"
+          font-size="46" letter-spacing="2">DIGITAL</text>
+    <text x="290" y="464" text-anchor="middle" fill="#1D334A"
+          font-family="'Arial Black', 'Arial', sans-serif" font-weight="900"
+          font-size="46" letter-spacing="2">MARKETING</text>
+  </g>
+</svg>

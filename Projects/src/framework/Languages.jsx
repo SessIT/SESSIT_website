@@ -1,164 +1,190 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";  
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
-const row1 = [
-  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-  { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-  { name: "Go", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg" },
-  { name: "Rust", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" },
-];
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const icon = (name, file = `${name}-original`) => `${DEVICON}/${name}/${file}.svg`;
 
-const row2 = [
-  { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
-  { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-  { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-  { name: "Kubernetes", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
-  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-  { name: "Redis", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" },
-  { name: "Nginx", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" },
-];
-
-const row3 = [
-  { name: "Jenkins", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" },
-  { name: "GitHub Actions", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
-  { name: "Terraform", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
-  { name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
-  { name: "GraphQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" },
-  { name: "Linux", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
-  { name: "Ansible", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" },
-];
-
-function MarqueeRow({ items, direction = "left", speed = 40 }) {
-  const trackRef = useRef(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let startX = 0;
-    let animId;
-    const dir = direction === "left" ? -1 : 1;
-    const halfWidth = track.scrollWidth / 2;
-
-    function animate() {
-      startX += (dir * speed) / 60;
-      if (dir === -1 && Math.abs(startX) >= halfWidth) startX = 0;
-      if (dir === 1 && startX >= 0) startX = -halfWidth;
-      track.style.transform = `translateX(${startX}px)`;
-      animId = requestAnimationFrame(animate);
-    }
-
-    animId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animId);
-  }, [direction, speed]);
-
-  const doubled = [...items, ...items];
-
-  return (
-    <div className="relative w-full overflow-hidden">
-      <div ref={trackRef} className="flex gap-3 will-change-transform" style={{ width: "max-content" }}>
-        {doubled.map((item, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 px-5 py-3 border rounded-full select-none border-white/20 bg-white/10 backdrop-blur-sm whitespace-nowrap"
-            style={{ minWidth: 160 }}
-          >
-            <div className="flex items-center justify-center rounded-full w-9 h-9 bg-white/15 shrink-0">
-              <img
-                src={item.icon}
-                alt={item.name}
-                className="object-contain w-5 h-5"
-                onError={(e) => {
-                  e.target.style.display = "none";
-                  e.target.parentNode.innerHTML = `<span style="font-size:13px;font-weight:700;color:white">${item.name[0]}</span>`;
-                }}
-              />
-            </div>
-            <span className="text-sm font-semibold tracking-wide text-black">{item.name}</span>
-          </div>
-        ))}
+/* Four plain reasons a business owner should pick SESS. */
+const REASONS = [
+  {
+    title: "AI-first team",
+    text: "We use AI in everything we build, so your work gets done faster and costs less.",
+    accent: "#8b5cf6",
+    demo: (
+      <div className="ag-why__demo ag-why__demo--ai">
+        <span className="ag-why__bot">AI</span>
+        <span className="ag-why__typing"><i /><i /><i /></span>
+        <small>Drafting your reply…</small>
       </div>
-    </div>
+    ),
+    glyph: (
+      <>
+        <rect x="5" y="8" width="14" height="11" rx="3" />
+        <path d="M12 8V5M9 13h.01M15 13h.01M2 13h3M19 13h3" />
+        <circle cx="12" cy="4" r="1" />
+      </>
+    ),
+  },
+  {
+    title: "One team for everything",
+    text: "Software, ERP, websites, apps and marketing — all from one place, one point of contact.",
+    accent: "#0ea5e9",
+    demo: (
+      <div className="ag-why__demo ag-why__demo--team">
+        {["AI", "ERP", "Web", "App", "SEO"].map((t) => <span key={t}>{t}</span>)}
+      </div>
+    ),
+    glyph: (
+      <>
+        <circle cx="9" cy="8" r="3" />
+        <circle cx="17" cy="9" r="2.5" />
+        <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.2c.6-.2 1.3-.2 2-.2 2.8 0 4 1.8 4 5" />
+      </>
+    ),
+  },
+  {
+    title: "Fixed monthly price",
+    text: "No long contract and no hidden costs. You know exactly what you pay every month.",
+    accent: "#22c55e",
+    demo: (
+      <div className="ag-why__demo ag-why__demo--price">
+        <span>₹ Fixed / month</span>
+        <small><b>✓</b> No contract <b>✓</b> No hidden cost</small>
+      </div>
+    ),
+    glyph: (
+      <>
+        <rect x="3" y="5" width="18" height="15" rx="2.5" />
+        <path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" />
+      </>
+    ),
+  },
+  {
+    title: "Local support in Chennai",
+    text: "Meet us in person or message us on WhatsApp — real people who reply quickly.",
+    accent: "#f59e0b",
+    demo: (
+      <a className="ag-why__demo ag-why__demo--chat" href="https://wa.me/917548873688" target="_blank" rel="noreferrer">
+        <span className="ag-why__online" />
+        Chat with us on WhatsApp
+      </a>
+    ),
+    glyph: (
+      <>
+        <path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </>
+    ),
+  },
+];
+
+/* A short, quiet strip of the main technologies we use. */
+const TECH = [
+  { name: "Python", src: icon("python") },
+  { name: "React", src: icon("react") },
+  { name: "Flutter", src: icon("flutter") },
+  { name: "Node.js", src: icon("nodejs") },
+  { name: "Java", src: icon("java") },
+  { name: "PostgreSQL", src: icon("postgresql") },
+  { name: "MySQL", src: icon("mysql") },
+  { name: "AWS", src: icon("amazonwebservices") },
+  { name: "Docker", src: icon("docker") },
+  { name: "Linux", src: icon("linux") },
+];
+
+function Logo({ name, src, hidden }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <li className="ag-why__logo" title={name} aria-hidden={hidden || undefined}>
+      <span className="ag-why__tile">
+        {broken ? <b>{name[0]}</b> : <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} />}
+      </span>
+      {name}
+    </li>
   );
 }
 
 export default function Language() {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+
+  // Cards rise in one after another the first time the section scrolls into view.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Soft light that follows the pointer inside each card.
+  const spotlight = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
+
   return (
-    <section
-      className="relative flex flex-col items-center justify-center min-h-screen py-16 overflow-hidden"
-      style={{
-        background: "linear-gradient(1deg, #a855f7 10%, #6366f1 30%, #3b82f6 60%, #22d3ee 100%)",
-      }}
-    >
-      {/* Subtle overlay noise */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15) 0%, transparent 50%),
-                            radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 40%)`,
-        }}
-      />
+    <section ref={ref} className={`ag-why ${shown ? "is-in" : ""}`}>
+      <div className="ag-why__aurora" aria-hidden="true"><span /><span /></div>
+      <div className="ag-why__inner">
+        <header className="ag-why__head">
+          <div>
+            <p className="ag-eyebrow"><span className="ag-dot" /> Why choose SESS</p>
+            <h2 className="ag-why__title">
+              A partner you can <span className="ag-grad-text">rely on.</span>
+            </h2>
+          </div>
+          <div className="ag-why__side">
+            <p>
+              Simple pricing, one friendly team and AI built into everything we do —
+              so you can focus on running your business.
+            </p>
+            <Link to="/contact" className="ag-btn ag-btn--accent">
+              Talk to us <span className="ag-btn__icon" aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </header>
 
-      {/* Heading */}
-      <div className="relative z-10 px-4 mb-6 text-center">
-        <h1
-          className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "'Inter', 'Syne', sans-serif", textShadow: "0 2px 20px rgba(0,0,0,0.15)" }}
-        >
-          Build Whatever You Want,
-        </h1>
-        <h2
-          className="mt-1 text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl"
-          style={{
-            fontFamily: "'Inter', 'Syne', sans-serif",
-            color: "rgba(255,255,255,0.75)",
-          }}
-        >
-          With the Tools You Love
-        </h2>
-      </div>
-
-      {/* CTA Button */}
-      <div className="relative z-10 mb-14">
-        <Link to="/contact" className="relative z-10">
-            <button
-              className="px-10 py-4 text-sm font-bold tracking-widest text-gray-900 uppercase transition-all duration-150 bg-white shadow-lg rounded-xl hover:bg-gray-100 active:scale-95"
-              style={{ letterSpacing: "0.12em" }}
+        <div className="ag-why__grid">
+          {REASONS.map((r, i) => (
+            <article
+              key={r.title}
+              className="ag-why__card"
+              style={{ "--why-accent": r.accent, "--i": i }}
+              onPointerMove={spotlight}
             >
-              Get Started
-            </button>
-        </Link>        
+              <span className="ag-why__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="ag-why__glyph">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {r.glyph}
+                </svg>
+              </span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+              {r.demo}
+            </article>
+          ))}
+        </div>
+
+        <div className="ag-why__tech">
+          <span>Technologies we use</span>
+          {/* the list is drawn twice so the row can loop without a gap */}
+          <div className="ag-why__marquee">
+            <ul>
+              {[...TECH, ...TECH].map((t, i) => <Logo key={i} {...t} hidden={i >= TECH.length} />)}
+            </ul>
+          </div>
+        </div>
       </div>
-
-      {/* Marquee rows */}
-      <div className="relative z-10 flex flex-col w-full gap-4">
-        {/* Row 1 — Languages, left */}
-        <div className="opacity-100">
-          <MarqueeRow items={row1} direction="left" speed={35} />
-        </div>
-
-        {/* Row 2 — Dev Tools, right */}
-        <div style={{ opacity: 0.85 }}>
-          <MarqueeRow items={row2} direction="right" speed={30} />
-        </div>
-
-        {/* Row 3 — CI/CD & Deploy, left */}
-        <div style={{ opacity: 0.7 }}>
-          <MarqueeRow items={row3} direction="left" speed={25} />
-        </div>
-      </div>
-
-      {/* Edge fades */}
-      <div
-        className="absolute inset-y-0 left-0 z-20 w-24 pointer-events-none"
-        style={{ background: "linear-gradient(to right, rgba(120,80,200,0.5), transparent)" }}
-      />
-      <div
-        className="absolute inset-y-0 right-0 z-20 w-24 pointer-events-none"
-        style={{ background: "linear-gradient(to left, rgba(34,211,238,0.4), transparent)" }}
-      />
     </section>
   );
 }

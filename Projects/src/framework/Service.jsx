@@ -95,61 +95,6 @@ function WebIllustration() {
   );
 }
 
-/* ── ECOMMERCE ILLUSTRATION ── */
-function EcomIllustration() {
-  return (
-    <div className="relative flex items-center justify-center w-full h-full">
-      <div
-        className="absolute"
-        style={{
-          width: 280,
-          height: 280,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(56,189,248,0.28) 0%, transparent 70%)",
-        }}
-      />
-      <div className="relative z-10">
-        <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
-          <rect x="25" y="30" width="230" height="150" rx="10" fill="#0d2a4a" stroke="rgba(56,189,248,0.4)" strokeWidth="1.5" />
-          <rect x="34" y="40" width="212" height="130" rx="6" fill="#050e1a" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={i} x={40 + i * 32} y="46" width="16" height="38" rx="2" fill={i % 2 === 0 ? "#38bdf8" : "#0ea5e9"} opacity="0.75" />
-          ))}
-          <rect x="70" y="84" width="155" height="74" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.28)" strokeWidth="1" />
-          {[98, 112, 126, 140, 152].map((y) => (
-            <line key={y} x1="70" y1={y} x2="225" y2={y} stroke="rgba(56,189,248,0.18)" strokeWidth="0.7" />
-          ))}
-          {[90, 110, 130, 150, 170, 190, 210].map((x) => (
-            <line key={x} x1={x} y1="84" x2={x} y2="158" stroke="rgba(56,189,248,0.18)" strokeWidth="0.7" />
-          ))}
-          <circle cx="148" cy="64" r="8" fill="#38bdf8" opacity="0.85" />
-          <path d="M148 56 Q155 60 155 65 Q155 72 148 78 Q141 72 141 65 Q141 60 148 56Z" fill="#38bdf8" />
-          <circle cx="148" cy="65" r="3" fill="white" />
-          <circle cx="198" cy="56" r="12" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="198" y="61" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="900">%</text>
-          <rect x="78" y="118" width="22" height="28" rx="3" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" strokeWidth="1" />
-          <path d="M82 118 Q89 110 96 118" stroke="#38bdf8" strokeWidth="1.5" fill="none" />
-          <rect x="200" y="115" width="18" height="26" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" strokeWidth="1" />
-          <rect x="96" y="136" width="84" height="46" rx="6" fill="url(#cardGrad)" />
-          <defs>
-            <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#0284c7" />
-              <stop offset="100%" stopColor="#38bdf8" />
-            </linearGradient>
-          </defs>
-          <rect x="102" y="144" width="18" height="12" rx="2" fill="#fbbf24" opacity="0.85" />
-          <text x="138" y="174" fill="rgba(255,255,255,0.65)" fontSize="7" fontFamily="monospace" letterSpacing="2">**** **** 4242</text>
-          <rect x="136" y="180" width="28" height="6" rx="3" fill="#0d2a4a" stroke="rgba(56,189,248,0.28)" strokeWidth="1" />
-          <rect x="114" y="185" width="72" height="5" rx="2.5" fill="#0d2a4a" stroke="rgba(56,189,248,0.28)" strokeWidth="1" />
-        </svg>
-      </div>
-      <Badge label="S" bg="#95BF47" anim="a" style={{ width: 54, height: 54, top: "4%", right: "10%", fontSize: 22 }} />
-      <Badge label="W" bg="white" anim="b" style={{ width: 52, height: 52, bottom: "22%", left: "8%", color: "#21759B", fontSize: 22 }} />
-      <Badge label="$" bg="#fbbf24" anim="c" style={{ width: 38, height: 38, top: "36%", left: "6%", borderRadius: "50%", fontSize: 16 }} />
-    </div>
-  );
-}
-
 /* ── GRAPHIC DESIGN ILLUSTRATION ── */
 function GraphicIllustration() {
   return (
@@ -990,359 +935,356 @@ function CommunicationIllustration() {
   );
 }
 
-/* ── SERVICE DATA ── */
+/* ── AI AGENTS ILLUSTRATION ── */
+function AiAgentIllustration() {
+  return (
+    <div className="relative flex items-center justify-center w-full h-full">
+      <div
+        className="absolute"
+        style={{ width: 280, height: 280, borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.35) 0%, transparent 70%)" }}
+      />
+      <div className="relative z-10">
+        <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+          {/* connection lines from the agent to the tools it works with */}
+          <path d="M150 110 L58 48 M150 110 L242 48 M150 110 L58 176 M150 110 L242 176" stroke="rgba(167,139,250,0.45)" strokeWidth="1.5" strokeDasharray="4 5" />
+          {/* agent core */}
+          <circle cx="150" cy="110" r="44" fill="#1e1038" stroke="rgba(167,139,250,0.6)" strokeWidth="1.5" />
+          <circle cx="150" cy="110" r="32" fill="url(#aiCore)" />
+          <rect x="133" y="98" width="34" height="24" rx="8" fill="#0f0a1f" />
+          <circle cx="143" cy="110" r="3.5" fill="#c4b5fd" />
+          <circle cx="157" cy="110" r="3.5" fill="#c4b5fd" />
+          <path d="M150 78 V70" stroke="#c4b5fd" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="150" cy="67" r="3" fill="#c4b5fd" />
+          {/* tool nodes */}
+          {[
+            { x: 58, y: 48, label: "Chat" },
+            { x: 242, y: 48, label: "CRM" },
+            { x: 58, y: 176, label: "Docs" },
+            { x: 242, y: 176, label: "ERP" },
+          ].map((n) => (
+            <g key={n.label}>
+              <rect x={n.x - 30} y={n.y - 16} width="60" height="32" rx="9" fill="#120c24" stroke="rgba(167,139,250,0.5)" strokeWidth="1.2" />
+              <text x={n.x} y={n.y + 4} textAnchor="middle" fill="#ddd6fe" fontSize="10" fontWeight="700" fontFamily="Inter, sans-serif">{n.label}</text>
+            </g>
+          ))}
+          {/* status pill */}
+          <rect x="105" y="166" width="90" height="22" rx="11" fill="rgba(34,197,94,0.15)" stroke="rgba(34,197,94,0.6)" strokeWidth="1" />
+          <circle cx="118" cy="177" r="3.5" fill="#22c55e" />
+          <text x="156" y="181" textAnchor="middle" fill="#86efac" fontSize="9" fontWeight="700" fontFamily="Inter, sans-serif">Agent running</text>
+          <defs>
+            <radialGradient id="aiCore" cx="0.35" cy="0.3" r="0.8">
+              <stop offset="0%" stopColor="#a78bfa" />
+              <stop offset="100%" stopColor="#6d28d9" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+      <Badge label="AI" bg="#7c3aed" anim="a" style={{ width: 50, height: 50, top: "4%", left: "20%" }} />
+      <Badge label="24/7" bg="#0ea5e9" anim="b" style={{ width: 58, height: 34, top: "8%", right: "8%", borderRadius: 10, fontSize: 12 }} />
+      <Badge label="API" bg="#db2777" anim="c" style={{ width: 52, height: 40, bottom: "14%", left: "8%", fontSize: 12 }} />
+    </div>
+  );
+}
+
+/* ── ERP ILLUSTRATION ── */
+function ErpIllustration() {
+  const modules = [
+    { x: 40, y: 48, label: "Sales", color: "#38bdf8" },
+    { x: 104, y: 48, label: "Stock", color: "#a78bfa" },
+    { x: 40, y: 98, label: "Accounts", color: "#34d399" },
+    { x: 104, y: 98, label: "HR", color: "#fbbf24" },
+  ];
+  return (
+    <div className="relative flex items-center justify-center w-full h-full">
+      <div
+        className="absolute"
+        style={{ width: 280, height: 280, borderRadius: "50%", background: "radial-gradient(circle, rgba(14,165,233,0.32) 0%, transparent 70%)" }}
+      />
+      <div className="relative z-10">
+        <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+          <rect x="20" y="14" width="260" height="176" rx="12" fill="#0b1b2e" stroke="rgba(56,189,248,0.4)" strokeWidth="1.5" />
+          <rect x="20" y="14" width="260" height="22" rx="12" fill="#0f2742" />
+          <circle cx="34" cy="25" r="3.5" fill="#ff5f57" />
+          <circle cx="46" cy="25" r="3.5" fill="#febc2e" />
+          <circle cx="58" cy="25" r="3.5" fill="#28c840" />
+          <text x="150" y="29" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="8" fontWeight="700" fontFamily="Inter, sans-serif">ERP DASHBOARD</text>
+          {/* module tiles */}
+          {modules.map((m) => (
+            <g key={m.label}>
+              <rect x={m.x - 8} y={m.y - 6} width="58" height="42" rx="8" fill="rgba(255,255,255,0.04)" stroke={m.color} strokeOpacity="0.45" strokeWidth="1" />
+              <rect x={m.x} y={m.y + 2} width="14" height="14" rx="4" fill={m.color} opacity="0.85" />
+              <text x={m.x} y={m.y + 30} fill="white" fontSize="8" fontWeight="700" fontFamily="Inter, sans-serif">{m.label}</text>
+            </g>
+          ))}
+          {/* donut chart */}
+          <circle cx="222" cy="78" r="30" stroke="rgba(255,255,255,0.08)" strokeWidth="12" />
+          <circle cx="222" cy="78" r="30" stroke="#38bdf8" strokeWidth="12" strokeDasharray="90 99" transform="rotate(-90 222 78)" />
+          <circle cx="222" cy="78" r="30" stroke="#a78bfa" strokeWidth="12" strokeDasharray="50 139" strokeDashoffset="-90" transform="rotate(-90 222 78)" />
+          <circle cx="222" cy="78" r="30" stroke="#34d399" strokeWidth="12" strokeDasharray="35 154" strokeDashoffset="-140" transform="rotate(-90 222 78)" />
+          {/* bar chart */}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <rect key={i} x={176 + i * 15} y={168 - [26, 38, 30, 46, 40, 54][i]} width="9" height={[26, 38, 30, 46, 40, 54][i]} rx="2" fill={i === 5 ? "#38bdf8" : "rgba(56,189,248,0.4)"} />
+          ))}
+          <line x1="172" y1="168" x2="268" y2="168" stroke="rgba(255,255,255,0.15)" />
+          {/* synced row */}
+          <rect x="32" y="150" width="126" height="26" rx="8" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.5)" strokeWidth="1" />
+          <path d="M44 163 l5 5 9 -10" stroke="#34d399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="66" y="167" fill="#a7f3d0" fontSize="8.5" fontWeight="700" fontFamily="Inter, sans-serif">All modules in sync</text>
+        </svg>
+      </div>
+      <Badge label="₹" bg="#16a34a" anim="a" style={{ width: 46, height: 46, top: "6%", left: "10%", borderRadius: "50%", fontSize: 20 }} />
+      <Badge label="GST" bg="#0284c7" anim="b" style={{ width: 56, height: 36, top: "4%", right: "8%", borderRadius: 10, fontSize: 12 }} />
+      <Badge label="HR" bg="#d97706" anim="c" style={{ width: 46, height: 46, bottom: "12%", right: "6%" }} />
+    </div>
+  );
+}
+
+/* ── SERVICE DATA ──
+   SESS services, using the exact names the company uses.
+   bg = section background while that service is showing,
+   accent = colour for its icon and tags. */
 const SERVICES = [
   {
-    id: 0,
-    sidebarLabel: "WebSite\nDevelopment",
-    title: "WebSite Development\nin Chennai",
-    tags: ["Responsive Design", "SEO-Friendly", "User Experience", "Performance"],
-    desc1: "We're experts at providing custom web design and web development services in Chennai that are made according to the needs and objectives of each client, ensuring exceptional performance and user engagement.",
-    desc2: "Together, our skilled team of strategists, web developers in Chennai, and web designers in Chennai conceptualizes, designs, and launches beautiful, responsive websites that deliver outstanding functionality, convert visitors into customers, and rank well on search engines.",
-    bg: "linear-gradient(135deg, #1a5e28 0%, #267a35 45%, #164d20 100%)",
-    Illustration: WebIllustration,
+    title: "AI Agents Development & Deployment",
+    bg: "linear-gradient(135deg, #3a0a6b 0%, #6d28d9 48%, #2e0757 100%)",
+    short: "AI Agents",
+    accent: "#8b5cf6",
+    tags: ["Custom AI Agents", "WhatsApp & Web Chat", "Workflow Automation", "Secure Deployment"],
+    desc1: "We design, build and deploy AI agents that do real work for your business: answering customers, qualifying leads, reading documents and updating your systems automatically.",
+    desc2: "Each agent is trained on your own data, connected to the tools you already use and deployed securely with monitoring, so you stay in control while it works 24/7.",
+    Illustration: AiAgentIllustration,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="M8 21h8M12 17v4" strokeLinecap="round" />
-        <path d="M7 10l-2 2 2 2M13 10l2 2-2 2" strokeLinecap="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5" y="8" width="14" height="11" rx="3" />
+        <path d="M12 8V5M9 13h.01M15 13h.01M2 13h3M19 13h3" />
+        <circle cx="12" cy="4" r="1" />
       </svg>
     ),
   },
   {
-    id: 1,
-    sidebarLabel: "Web App\nDevelopment",
-    title: "Web App Development\nin Chennai",
-    tags: ["Scalable", "Real-time", "Cross-platform", "Cloud Ready"],
-    desc1: "We specialize in creating robust and scalable web applications in Chennai that meet your business needs and provide an exceptional user experience across all devices.",
-    desc2: "Our expert developers in Chennai build high-performance web applications using cutting-edge frameworks like React, Vue, and Node.js to accelerate your digital transformation.",
+    title: "ERP Software & Implementation",
     bg: "linear-gradient(135deg, #053d6b 0%, #0a5a9e 48%, #042e52 100%)",
-    Illustration: EcomIllustration,
+    short: "ERP Software",
+    accent: "#0ea5e9",
+    tags: ["Inventory & Billing", "Accounts & GST", "HR & Payroll", "Data Migration"],
+    desc1: "We implement ERP software that brings sales, purchase, inventory, accounts and HR into one system, so every team works from the same live data.",
+    desc2: "From requirement study and customisation to data migration, training and ongoing support, we handle the full rollout and make sure your team actually uses it.",
+    Illustration: ErpIllustration,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="M8 21h8M12 17v4" strokeLinecap="round" />
-        <circle cx="12" cy="10" r="3" strokeLinecap="round" />
-        <path d="M7 10l-1 2 1 2M17 10l1 2-1 2" strokeLinecap="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
       </svg>
     ),
   },
   {
-    id: 2,
-    sidebarLabel: "Cutsom Software\nDevelopment",
-    title: "Custom Software\nDevelopment in Chennai",
-    tags: ["Enterprise", "IoT", "AI/ML", "Legacy Modernization"],
-    desc1: "Custom software development in Chennai is tailored to your unique business requirements, combining strategic thinking with cutting-edge technology to deliver solutions that give you a competitive advantage.",
-    desc2: "Our skilled development team in Chennai specializes in building custom software applications, from enterprise solutions to IoT platforms and AI-powered systems that drive business growth and innovation.",
-    bg: "linear-gradient(135deg, #2a086a 0%, #46189a 48%, #1c0550 100%)",
+    title: "Software Development",
+    bg: "linear-gradient(135deg, #1e2a78 0%, #3949ab 48%, #16205c 100%)",
+    short: "Software",
+    accent: "#6366f1",
+    tags: ["Custom Applications", "Business Portals", "API Integrations", "Cloud Ready"],
+    desc1: "We build custom software around the way your business works: internal tools, customer portals and business applications that remove manual, repetitive work.",
+    desc2: "Our team plans, designs, develops and tests every release, connects it with your existing systems and keeps it secure, fast and easy to grow with you.",
     Illustration: GraphicIllustration,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
-        <rect x="3" y="3" width="14" height="18" rx="2" />
-        <path d="M7 8h6M7 12h4M7 16h3" strokeLinecap="round" />
-        <circle cx="19" cy="7" r="2" />
-        <path d="M19 11v6" strokeLinecap="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
       </svg>
     ),
   },
   {
-    id: 3,
-    sidebarLabel: "Digital\nMarketing",
-    title: "Digital Marketing in Chennai",
-    tags: ["Brand Strategy", "Performance Marketing", "Analytics", "Conversion Optimization"],
-    desc1: "Digital marketing in Chennai encompasses a comprehensive approach to promoting your brand online, combining strategic planning with data-driven insights to reach and engage your target audience effectively.",
-    desc2: "Our team of marketing experts in Chennai specializes in crafting results-driven digital marketing campaigns, including content strategy, brand building, and customer acquisition to accelerate your business growth.",
+    title: "Web Design & Development",
+    bg: "linear-gradient(135deg, #1a5e28 0%, #267a35 45%, #164d20 100%)",
+    short: "Websites",
+    accent: "#22c55e",
+    tags: ["Responsive Design", "SEO-Friendly", "Fast Loading", "Easy to Update"],
+    desc1: "We design and develop modern, responsive websites that look great on every screen and turn your visitors into real enquiries.",
+    desc2: "From corporate sites to e-commerce stores, every website is built for speed, search visibility and easy updates, with AI chat and analytics ready to plug in.",
+    Illustration: WebIllustration,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Mobile App Development",
     bg: "linear-gradient(135deg, #0366a0 0%, #0d9fd8 48%, #024f7a 100%)",
+    short: "Mobile Apps",
+    accent: "#0284c7",
+    tags: ["Android & iOS", "Cross-platform", "Smooth UX", "Store Publishing"],
+    desc1: "We create Android and iOS apps your customers enjoy using, for ordering, booking, tracking and staying connected with your business.",
+    desc2: "We take care of design, development, testing and publishing on the Play Store and App Store, and connect the app to your website, ERP and payments.",
     Illustration: MarketingIllustration,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
-        <path d="M12 2v20M2 12h20M7 7l10 10M17 7l-10 10" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <path d="M11 18h2" />
       </svg>
     ),
   },
   {
-    id: 4,
-    sidebarLabel: "SocialMedia &\nSEO Marketing",
-    title: "SocialMedia & SEO Marketing in Chennai",
-    tags: ["Organic Traffic", "Social Engagement", "Ranking", "Content Marketing"],
-    desc1: "Social media and SEO marketing in Chennai work synergistically to enhance your online visibility, build brand authority, and establish meaningful connections with your target audience across multiple digital channels.",
-    desc2: "Our specialized team in Chennai combines proven SEO strategies with dynamic social media campaigns to drive organic traffic, increase engagement, and generate qualified leads that convert into loyal customers.",
-
-    bg: "linear-gradient(135deg, #A92F02 0%, #C76508 50%, #803301 100%)",
-
-        // background: linear-gradient(135deg, rgb(169 47 2) 0%, rgb(199 101 8) 50%, rgb(128 51 1) 100%);
-
+    title: "Digital Marketing & SEO",
+    bg: "linear-gradient(135deg, #831843 0%, #be185d 50%, #6b0f35 100%)",
+    short: "Marketing & SEO",
+    accent: "#ec4899",
+    tags: ["SEO", "Social Media", "Google & Meta Ads", "Analytics"],
+    desc1: "We help the right customers find you through search engine optimisation, social media marketing and well-targeted ad campaigns.",
+    desc2: "Every campaign is planned around clear goals and tracked with honest monthly reports, so you can see exactly what brings in leads and sales.",
     Illustration: SocialIllustration,
-
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
-        <circle cx="6" cy="12" r="2" />
-        <circle cx="18" cy="6" r="2" />
-        <circle cx="18" cy="18" r="2" />
-        <path d="M8 12h8M16.5 7.5l-9 3M16.5 16.5l-9-3" strokeLinecap="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
       </svg>
     ),
   },
   {
-    id: 5,
-    sidebarLabel: "Bulk Email &\nSMS Marketing",
-    title: "Bulk Email & SMS Marketing in Chennai",
-    tags: ["Automation", "Personalization", "High Delivery", "Campaign Analytics"],
-    desc1: "Bulk email and SMS marketing in Chennai enables direct, personalized communication with your customers at scale, delivering targeted messages that drive engagement, conversions, and customer loyalty.",
-    desc2: "Our marketing automation specialists in Chennai design and manage powerful bulk email and SMS campaigns with advanced segmentation, personalization, and detailed analytics to maximize your ROI and customer satisfaction.",
-
+    title: "Bulk SMS & Email Marketing",
     bg: "linear-gradient(135deg, #019477 0%, #09BD8B 50%, #008577 100%)",
-
+    short: "Bulk SMS & Email",
+    accent: "#14b8a6",
+    tags: ["Bulk SMS", "Email Campaigns", "Personalisation", "Delivery Reports"],
+    desc1: "We help you reach thousands of customers in minutes with bulk SMS and email campaigns for offers, reminders and important updates.",
+    desc2: "Campaigns are segmented and personalised, with ready templates, scheduling and delivery reports, so every message reaches the right people at the right time.",
     Illustration: CommunicationIllustration,
-
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-        <path d="M8 9h8M8 13h5" strokeLinecap="round" />
+        <path d="M8 9h8M8 13h5" />
       </svg>
     ),
   },
 ];
 
+const SLIDE_MS = 6000;
+
 /* ── MAIN COMPONENT ── */
 export default function ExpertiseServices() {
   const [active, setActive] = useState(0);
-  const [animIn, setAnimIn] = useState(true);
-  const [progKey, setProgKey] = useState(0);
-  const timerRef = useRef(null);
+  const tabsRef = useRef(null);
+  const touch = useRef(null);
 
-  const switchTo = (idx) => {
-    if (idx === active) return;
-    clearInterval(timerRef.current);
-    setAnimIn(false);
-    setTimeout(() => {
-      setActive(idx);
-      setAnimIn(true);
-      setProgKey((k) => k + 1);
-      startTimer(idx);
-    }, 420);
+  const step = (dir) => setActive((a) => (a + dir + SERVICES.length) % SERVICES.length);
+
+  // Swipe left / right on the slide to change service (phones and tablets).
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e) => {
+    if (!touch.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touch.current.x;
+    const dy = t.clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
   };
 
-  const startTimer = (cur) => {
-    clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setAnimIn(false);
-      setTimeout(() => {
-        setActive((a) => {
-          const n = (a + 1) % SERVICES.length;
-          setProgKey((k) => k + 1);
-          return n;
-        });
-        setAnimIn(true);
-      }, 420);
-    }, 4000);
-  };
-
+  // Auto-advance to the next tab, one after another, all the time.
+  // Clicking a tab restarts the timer from that tab.
   useEffect(() => {
-    startTimer(0);
-    return () => clearInterval(timerRef.current);
-  }, []);
+    const id = setTimeout(() => setActive((a) => (a + 1) % SERVICES.length), SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [active]);
 
-  const s = SERVICES[active];
-  const { Illustration } = s;
+  // When the tabs scroll sideways (smaller screens), keep the active tab in view.
+  useEffect(() => {
+    const bar = tabsRef.current;
+    const tab = bar?.children[active];
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    <section className="ag-svc">
+      {/* one colour layer per service; they cross-fade when the tab changes */}
+      <div className="ag-svc__bgs" aria-hidden="true">
+        {SERVICES.map((sv, i) => (
+          <span key={sv.title} className={i === active ? "is-active" : ""} style={{ background: sv.bg }} />
+        ))}
+      </div>
+      <div className="ag-svc__grid" aria-hidden="true" />
 
-        .exp-wrap * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+      <div className="ag-svc__inner">
+        <header className="ag-svc__head">
+          <p className="ag-svc__eyebrow">Expertise services</p>
+          <h2 className="ag-svc__title">Seven services. One AI-first team.</h2>
+        </header>
 
-        @keyframes floatA { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
-        @keyframes floatB { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-14px)} }
-        @keyframes floatC { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
-        @keyframes fadeSlideUp   { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes fadeSlideDown { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(-18px)} }
-        @keyframes progFill      { from{width:0%} to{width:100%} }
-
-        .anim-in  { animation: fadeSlideUp   0.42s cubic-bezier(0.22,1,0.36,1) both; }
-        .anim-out { animation: fadeSlideDown 0.42s cubic-bezier(0.22,1,0.36,1) both; }
-        .prog-fill { animation: progFill 3s linear forwards; }
-
-        .sb-btn { transition: background 0.2s; cursor: pointer; border: none; background: transparent; }
-        .sb-btn:hover { background: rgba(255,255,255,0.08) !important; }
-        .expertise-btn:hover { transform: scale(1.04); }
-      `}</style>
-
-      <section
-        className="exp-wrap"
-        style={{
-          width: "100%",
-          overflow: "hidden",
-          background: s.bg,
-          transition: "background 0.65s ease",
-          position: "relative",
-          minHeight: 560,
-        }}
-      >
-        {/* Grid overlay */}
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px)",
-          backgroundSize: "50px 50px",
-        }} />
-
-        {/* Vertical ESTABLISHED text */}
-        <div style={{
-          position: "absolute", left: 0, top: "50%", zIndex: 5, pointerEvents: "none",
-          writingMode: "vertical-rl", transform: "translateY(-50%) rotate(180deg)",
-        }}>
-          <span style={{ color: "rgba(255,255,255,0.18)", fontSize: 9, fontWeight: 700, letterSpacing: "0.4em", textTransform: "uppercase" }}>
-            ESTABLISHED IN 2025
-          </span>
+        {/* tabs */}
+        <div className="ag-svc__tabs" ref={tabsRef} role="tablist" aria-label="Services">
+          {SERVICES.map((sv, i) => (
+            <button
+              key={sv.title}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              className={`ag-svc__tab ${i === active ? "is-active" : ""}`}
+              style={{ "--item-accent": sv.accent }}
+              onClick={() => setActive(i)}
+            >
+              <span className="ag-svc__icon">{sv.icon}</span>
+              {sv.short}
+              {i === active && (
+                <i
+                  key={active}
+                  className="ag-svc__timer"
+                  style={{ animationDuration: `${SLIDE_MS}ms` }}
+                />
+              )}
+            </button>
+          ))}
         </div>
 
-        {/* ── 3-COLUMN LAYOUT ── */}
-        <div style={{ position: "relative", zIndex: 10, display: "flex", minHeight: 490 }}>
+        {/* every slide shares one grid cell, so the section keeps the same
+            height whichever service is showing */}
+        <div className="ag-svc__stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          {SERVICES.map((sv, i) => {
+            const { Illustration } = sv;
+            const on = i === active;
+            return (
+              <article
+                key={sv.title}
+                role="tabpanel"
+                className={`ag-svc__slide ${on ? "is-active" : ""}`}
+                aria-hidden={!on}
+                style={{ "--slide-accent": sv.accent }}
+              >
+                <div className="ag-svc__art">
+                  {/* only the visible illustration is mounted */}
+                  {on && <Illustration />}
+                </div>
+                <div className="ag-svc__copy">
+                  <h3>{sv.title}</h3>
+                  <ul className="ag-svc__tags">
+                    {sv.tags.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                  <p className="ag-svc__lead">{sv.desc1}</p>
+                  <p>{sv.desc2}</p>
+                  <Link to="/contact" className="ag-svc__cta" tabIndex={on ? 0 : -1}>
+                    Discuss your project
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-          {/* SIDEBAR */}
-          <div style={{
-            width: 270, flexShrink: 0, paddingTop: 32, paddingLeft: 42, paddingRight: 14,
-            display: "flex", flexDirection: "column",
-          }}>
-            <p style={{ color: "white", fontWeight: 800, fontSize: 15, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 22 }}>
-              EXPERTISE SERVICES
-            </p>
-
-            {/* Nav buttons */}
-            <div style={{ flex: 1 }}>
-              {SERVICES.map((sv, i) => {
-                const on = i === active;
-                return (
-                  <button
-                    key={sv.id}
-                    className="sb-btn"
-                    onClick={() => switchTo(i)}
-                    style={{
-                      display: "flex", alignItems: "center", gap: 12,
-                      width: "100%", textAlign: "left",
-                      padding: "11px 12px", borderRadius: 14, marginBottom: 8,
-                      background: on ? "rgba(0,0,0,0.25)" : "transparent",
-                      outline: on ? "1.5px solid rgba(255,255,255,0.22)" : "1.5px solid transparent",
-                    }}
-                  >
-                    <span style={{
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      width: 40, height: 40, borderRadius: 10, flexShrink: 0,
-                      background: on ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.09)",
-                      color: on ? "white" : "rgba(255,255,255,0.45)",
-                    }}>
-                      {sv.icon}
-                    </span>
-                    <span style={{
-                      fontSize: 14, fontWeight: on ? 700 : 400,
-                      color: on ? "white" : "rgba(255,255,255,0.48)",
-                      whiteSpace: "pre-line", lineHeight: 1.35,
-                    }}>
-                      {sv.sidebarLabel}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        {/* phone controls: arrows + dots (swipe also works) */}
+        <div className="ag-svc__pager">
+          <button type="button" aria-label="Previous service" onClick={() => step(-1)}>←</button>
+          <div className="ag-svc__dots">
+            {SERVICES.map((sv, i) => (
+              <i key={sv.title} className={i === active ? "is-active" : ""} style={{ "--item-accent": sv.accent }} />
+            ))}
           </div>
-
-          {/* ILLUSTRATION */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative" }}>
-            <div
-              key={`illus-${active}`}
-              className={animIn ? "anim-in" : "anim-out"}
-              style={{ width: "100%", height: 370, position: "relative" }}
-            >
-              <Illustration />
-            </div>
-            <div style={{
-              marginTop: 16,
-              paddingTop: 14,
-              paddingBottom: 20,
-              paddingRight: 4,
-              borderTop: "1px solid rgba(255,255,255,0.1)",
-              width: '400px',
-            }}>
-              <p style={{
-                color: "rgba(255,255,255,0.48)",
-                fontSize: 16,
-                fontWeight: 700,
-                lineHeight: 1.65,
-                margin: 0,
-              }}>
-                Our dedicated team of web Designers in Chennai excels in web design, web development,
-                e-commerce websites, logo design, custom development, SEO, and SMM, ensuring top-notch services.
-              </p>
-            </div>
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div
-            key={`content-${active}`}
-            className={animIn ? "anim-in" : "anim-out"}
-            style={{
-              width: 400, flexShrink: 0, display: "flex", flexDirection: "column",
-              justifyContent: "center", padding: "40px 36px 40px 12px",
-            }}
-          >
-            <h1 style={{
-              color: "white", fontWeight: 800, fontSize: 28, lineHeight: 1.25,
-              marginBottom: 16, whiteSpace: "pre-line", letterSpacing: "-0.01em",
-            }}>
-              {s.title}
-            </h1>
-
-            {/* Tags */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
-              {s.tags.map((tag, i) => (
-                <span key={tag} style={{
-                  border: `1.5px solid ${i === 0 ? "#22d3ee" : "rgba(255,255,255,0.55)"}`,
-                  color: i === 0 ? "#22d3ee" : "white",
-                  background: "transparent",
-                  fontSize: 12, fontWeight: 600,
-                  padding: "4px 14px", borderRadius: 999,
-                }}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <p style={{ color: "rgba(255,255,255,0.82)", fontSize: 14, fontWeight: 700, lineHeight: 1.72, marginBottom: 12 }}>
-              {s.desc1}
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.66)", fontSize: 14, lineHeight: 1.72, marginBottom: 28 }}>
-              {s.desc2}
-            </p>
-
-            {/* Button */}
-            <Link to="/contact" className="relative z-10">
-                <button
-                  className="expertise-btn"
-                  style={{
-                    display: "flex", alignItems: "center", gap: 12,
-                    alignSelf: "flex-start", padding: "13px 28px", borderRadius: 999,
-                    background: "linear-gradient(90deg, #16a34a, #22c55e)",
-                    color: "white", fontWeight: 700, fontSize: 15, border: "none",
-                    cursor: "pointer", boxShadow: "0 8px 24px rgba(34,197,94,0.38)",
-                    transition: "transform 0.15s",
-                  }}
-                >
-                  Uncover Our Expertise
-                  <span style={{
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.22)",
-                  }}>
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                      <path d="M4 10h12M11 5l5 5-5 5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </button>
-            </Link>
-            
-          </div>
-        </div>       
-      </section>
-    </>
+          <button type="button" aria-label="Next service" onClick={() => step(1)}>→</button>
+        </div>
+      </div>
+    </section>
   );
 }

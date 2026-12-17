@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* ─── Data ─────────────────────────────────────────── */
 const STEPS = [
@@ -6,7 +6,7 @@ const STEPS = [
     week: "Step 01", phase: "Discovery",
     title: "Requirements\nGathering",
     color: "#38BDF8", bg: "rgba(56,189,248,0.12)", border: "rgba(56,189,248,0.3)", glow: "rgba(56,189,248,0.5)",
-    top: 28,
+    top: 20,
     tags: ["Client Brief", "Scope", "Tech Stack"],
     desc: "Deep-dive consultation to extract every requirement — goals, audience, budget, constraints and success metrics. We document everything before a single line of code.",
     icon: (
@@ -21,7 +21,7 @@ const STEPS = [
     week: "Step 02", phase: "Discovery",
     title: "Discovery\nWorkshop",
     color: "#C084FC", bg: "rgba(192,132,252,0.12)", border: "rgba(192,132,252,0.3)", glow: "rgba(192,132,252,0.5)",
-    top: 56,
+    top: 52,
     tags: ["User Stories", "Pain Points", "Vision Map"],
     desc: "Collaborative sessions to align on vision, map user journeys and surface risks before they become blockers. Every stakeholder leaves with clarity.",
     icon: (
@@ -34,7 +34,7 @@ const STEPS = [
     week: "Step 03", phase: "Planning",
     title: "Estimation\n& Planning",
     color: "#34D399", bg: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.3)", glow: "rgba(52,211,153,0.5)",
-    top: 68,
+    top: 58,
     tags: ["Milestones", "Sprints", "Resources"],
     desc: "Full project plan with sprint breakdowns, risk register and a realistic delivery timeline. Every task has an owner and a deadline — nothing left to chance.",
     icon: (
@@ -47,7 +47,7 @@ const STEPS = [
     week: "Step 04", phase: "Planning",
     title: "Project\nKick-off",
     color: "#FCD34D", bg: "rgba(252,211,77,0.12)", border: "rgba(252,211,77,0.3)", glow: "rgba(252,211,77,0.5)",
-    top: 36,
+    top: 24,
     tags: ["Agreement", "Team Assign", "Kickoff Call"],
     desc: "Agreement signed, dedicated team assembled, communication channels live. Your project enters full active development with complete transparency.",
     icon: (
@@ -60,7 +60,7 @@ const STEPS = [
     week: "Step 05", phase: "Design",
     title: "UI/UX\nDesign I",
     color: "#F472B6", bg: "rgba(244,114,182,0.12)", border: "rgba(244,114,182,0.3)", glow: "rgba(244,114,182,0.5)",
-    top: 60,
+    top: 50,
     tags: ["Wireframes", "Style Guide", "Components"],
     desc: "Low-fi wireframes evolve into a full design system — typography, colour tokens, component library, spacing and interaction patterns defined.",
     icon: (
@@ -73,7 +73,7 @@ const STEPS = [
     week: "Step 06", phase: "Design",
     title: "UI/UX\nDesign II",
     color: "#FB923C", bg: "rgba(251,146,60,0.12)", border: "rgba(251,146,60,0.3)", glow: "rgba(251,146,60,0.5)",
-    top: 30,
+    top: 22,
     tags: ["Prototype", "Revisions", "Sign-off"],
     desc: "Interactive prototype delivered for client review. Iterative feedback rounds until every pixel is approved and the experience is flawless.",
     icon: (
@@ -86,7 +86,7 @@ const STEPS = [
     week: "Step 07", phase: "Build",
     title: "Web\nDevelopment",
     color: "#38BDF8", bg: "rgba(56,189,248,0.12)", border: "rgba(56,189,248,0.3)", glow: "rgba(56,189,248,0.5)",
-    top: 22,
+    top: 18,
     tags: ["Frontend", "Backend", "APIs"],
     desc: "Full-stack engineering — pixel-perfect frontend, scalable backend architecture, third-party integrations and performance optimisation across all devices.",
     icon: (
@@ -99,7 +99,7 @@ const STEPS = [
     week: "Step 08", phase: "Build",
     title: "QA &\nTesting",
     color: "#C084FC", bg: "rgba(192,132,252,0.12)", border: "rgba(192,132,252,0.3)", glow: "rgba(192,132,252,0.5)",
-    top: 55,
+    top: 50,
     tags: ["Unit Tests", "UAT", "Cross-browser"],
     desc: "Rigorous QA across devices, browsers and edge cases. User acceptance testing with real stakeholders before any production deployment.",
     icon: (
@@ -113,7 +113,7 @@ const STEPS = [
     week: "Step 09", phase: "Launch",
     title: "Project\nRelease",
     color: "#34D399", bg: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.3)", glow: "rgba(52,211,153,0.5)",
-    top: 42,
+    top: 36,
     tags: ["Deploy", "Handover", "Support"],
     desc: "Production deployment, full documentation, team training and a dedicated post-launch support window. We stay until you're confident and live.",
     icon: (
@@ -127,512 +127,193 @@ const STEPS = [
 
 const PHASES = { Discovery: "#38BDF8", Planning: "#FCD34D", Design: "#F472B6", Build: "#C084FC", Launch: "#34D399" };
 const COL_W = 260;
-const CARD_W = 172;          // default card width
-const CARD_W_HOVERED = 216;  // expanded card width
+const CARD_W = 210;
 const TRACK_W = STEPS.length * COL_W + 120;
-const TRACK_HEIGHT = 540;
+const SCROLL_RATE = 1.1; // page pixels scrolled per pixel the roadmap moves
 
-/* ── helpers ── */
-function cardLeft(i) { return i * COL_W + 68; }
-function cardTopPx(i) { return (STEPS[i].top / 100) * TRACK_HEIGHT; }
+const cardLeft = (i) => i * COL_W + 68;
 
-/* Compute connector path between two adjacent cards.
-   From the right-centre of card A to the left-centre of card B.
-   Uses a cubic bezier so the line curves gracefully. */
-function connectorPath(iA, iB, cardW) {
-  const aX = cardLeft(iA) + cardW;           // right edge of card A
-  const bX = cardLeft(iB);                    // left edge of card B
+// fixed positions so the lights look the same on every visit
+const SPARKS = [
+  { x: 6, d: 0, t: 11, s: 3 }, { x: 14, d: -4, t: 14, s: 2 }, { x: 23, d: -8, t: 12, s: 4 },
+  { x: 31, d: -2, t: 15, s: 2 }, { x: 40, d: -6, t: 10, s: 3 }, { x: 48, d: -10, t: 13, s: 2 },
+  { x: 57, d: -3, t: 12, s: 3 }, { x: 65, d: -7, t: 16, s: 2 }, { x: 73, d: -1, t: 11, s: 4 },
+  { x: 81, d: -9, t: 14, s: 2 }, { x: 89, d: -5, t: 12, s: 3 }, { x: 95, d: -11, t: 15, s: 2 },
+];
 
-  // Vertical centre of each card (approximate: card base top + ~60px for default card half-height)
-  const aY = cardTopPx(iA);
-  const bY = cardTopPx(iB);
-
-  const dx = bX - aX;
-  const cpOffset = Math.min(dx * 0.5, 80);   // bezier handle length
-
-  return `M ${aX} ${aY} C ${aX + cpOffset} ${aY}, ${bX - cpOffset} ${bY}, ${bX} ${bY}`;
-}
-
-/* ─── Component ─────────────────────────────────────── */
+/* The section pins to the screen while the visitor scrolls down;
+   that scrolling moves the roadmap from step 01 to step 09. */
 export default function WorkingRoadmap() {
-  const scrollRef = useRef(null);
+  const sectionRef = useRef(null);
+  const frameRef = useRef(null);
+  const [view, setView] = useState({ frameW: 1100, trackH: 520, winH: 900 });
+  const [p, setP] = useState(0);        // 0 → 1 progress through the roadmap
   const [hovered, setHovered] = useState(null);
-  const [progress, setProgress] = useState(0);
 
-  const activeStep = Math.floor(progress * (STEPS.length - 1));
-
-  /* wheel → horizontal scroll */
-  const onWheel = useCallback((e) => {
-    e.preventDefault();
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({ left: el.scrollLeft + e.deltaY * 0.7, behavior: "smooth" });
-  }, []);
+  // The frame is always full: step 01 starts at the left edge, step 09 ends at the right edge.
+  // On narrow screens (one card wide) the current card is kept in the middle instead.
+  const narrow = view.frameW < 2 * COL_W;
+  const start = narrow ? cardLeft(0) + CARD_W / 2 - view.frameW / 2 : 0;
+  const end = narrow
+    ? cardLeft(STEPS.length - 1) + CARD_W / 2 - view.frameW / 2
+    : Math.max(0, TRACK_W - view.frameW);
+  const travel = Math.max(1, end - start);
+  const cardY = (i) => (STEPS[i].top / 100) * view.trackH;
+  const offset = start + p * travel;
+  const active = Math.min(STEPS.length - 1, Math.round(p * (STEPS.length - 1)));
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.addEventListener("wheel", onWheel, { passive: false });
-    const onScroll = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      setProgress(max > 0 ? el.scrollLeft / max : 0);
+    let raf = 0;
+    const measure = () => {
+      const frameW = frameRef.current?.clientWidth || 1100;
+      const winH = window.innerHeight;
+      // leave room for the heading; never smaller than 420 or larger than 560
+      const trackH = Math.max(420, Math.min(560, winH - (winH < 760 ? 210 : 260)));
+      setView({ frameW, trackH, winH });
     };
-    el.addEventListener("scroll", onScroll);
+    const update = () => {
+      raf = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+      const dist = el.offsetHeight - window.innerHeight;
+      const top = -el.getBoundingClientRect().top;
+      setP(dist > 0 ? Math.min(1, Math.max(0, top / dist)) : 0);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onResize = () => { measure(); onScroll(); };
+    measure();
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
     };
-  }, [onWheel]);
+  }, []);
+
+  // Clicking a card scrolls the page to the point where that card is centred.
+  const goTo = (i) => {
+    const el = sectionRef.current;
+    if (!el || !travel) return;
+    const target = i / (STEPS.length - 1);
+    const dist = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + target * dist, behavior: "smooth" });
+  };
+
+  const connector = (i) => {
+    const aX = cardLeft(i) + CARD_W;
+    const bX = cardLeft(i + 1);
+    const aY = cardY(i);
+    const bY = cardY(i + 1);
+    const c = Math.min((bX - aX) * 0.55, 90);
+    return `M ${aX} ${aY} C ${aX + c} ${aY}, ${bX - c} ${bY}, ${bX} ${bY}`;
+  };
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap');
-        .font-inter { font-family:'Inter',sans-serif; }
-        .font-syne  { font-family:'Syne',sans-serif; }
-        .font-mono2 { font-family:'DM Mono',monospace; }
-
-        @keyframes meshShift {
-          0%   { background-position: 0% 50%; }
-          50%  { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .bg-animated { background-size: 400% 400%; animation: meshShift 14s ease infinite; }
-
-        @keyframes b1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,80px) scale(1.18)} }
-        @keyframes b2 { 0%,100%{transform:translate(0,0) scale(1.1)} 50%{transform:translate(-70px,50px) scale(0.88)} }
-        @keyframes b3 { 0%,100%{transform:translate(0,0) scale(0.95)} 50%{transform:translate(-40px,-70px) scale(1.12)} }
-        @keyframes b4 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,-50px) scale(1.2)} }
-        .blob-1 { animation: b1 10s ease-in-out infinite; }
-        .blob-2 { animation: b2 13s ease-in-out infinite; }
-        .blob-3 { animation: b3 11s ease-in-out infinite; }
-        .blob-4 { animation: b4 9s ease-in-out infinite; }
-
-        @keyframes floatCard {
-          0%,100%{ transform:translateY(0px); }
-          50%    { transform:translateY(-8px); }
-        }
-        .roadmap-card { animation: floatCard 5s ease-in-out infinite; }
-
-        /* card expand */
-        .card-expand {
-          display: grid;
-          grid-template-rows: 0fr;
-          transition: grid-template-rows 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
-          opacity: 0;
-        }
-        .card-expand.open { grid-template-rows: 1fr; opacity: 1; }
-        .card-expand > div { overflow: hidden; }
-
-        .rm-card {
-          transition: transform 0.38s cubic-bezier(0.34,1.45,0.64,1),
-                      border-color 0.3s ease,
-                      background 0.3s ease,
-                      box-shadow 0.35s ease,
-                      width 0.38s cubic-bezier(0.34,1.45,0.64,1);
-        }
-        .rm-card:hover { transform: translateY(-8px) scale(1.03); }
-
-        .grad-text {
-          background: linear-gradient(188deg, #a15c5f 0%, #5aff48a1 45%, #f8d038 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-
-        /* ── connector SVG ── */
-        .connector-svg {
-          position: absolute;
-          top: 0; left: 0;
-          width: 100%; height: 100%;
-          pointer-events: none;
-          z-index: 5;
-          overflow: visible;
-        }
-
-        @keyframes dashFlow {
-          to { stroke-dashoffset: -40; }
-        }
-        .conn-active {
-          animation: dashFlow 1.2s linear infinite;
-        }
-
-        /* connector dot pulse */
-        @keyframes dotPulse {
-          0%,100% { r: 4; opacity: 0.9; }
-          50%      { r: 6; opacity: 0.5; }
-        }
-        .conn-dot-pulse { animation: dotPulse 2s ease-in-out infinite; }
-      `}</style>
-
-      <section
-        className="relative flex flex-col items-center justify-center min-h-screen px-5 py-16 overflow-hidden bg-animated"
-        style={{
-          background: `linear-gradient(180deg,#27d3f5 0%,#4f7cff 18%,#6f5cff 38%,#8b5cf6 55%,#6f5cff 72%,#4f7cff 88%,#27d3f5 100%)`
-        }}
-      >
-        {/* ── Animated blobs ── */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="blob-1 absolute -top-40 -left-32 w-[580px] h-[580px] rounded-full bg-violet-700/50 blur-[100px]" />
-          <div className="blob-2 absolute -top-10 -right-28 w-[480px] h-[480px] rounded-full bg-sky-500/45 blur-[90px]" />
-          <div className="blob-3 absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-pink-600/45 blur-[95px]" />
-          <div className="blob-4 absolute bottom-10 right-1/4 w-[360px] h-[360px] rounded-full bg-amber-500/35 blur-[85px]" />
+    <section
+      ref={sectionRef}
+      className="ag-rm"
+      style={{ height: view.winH + travel * SCROLL_RATE }}
+    >
+      <div className="ag-rm__pin">
+        <div className="ag-rm__head">
+          <p className="ag-eyebrow"><span className="ag-dot" /> IT services process</p>
+          <h2 className="ag-rm__title">Working <span className="ag-grad-text">Roadmap</span></h2>
+          <ul className="ag-rm__legend">
+            {Object.entries(PHASES).map(([phase, color]) => (
+              <li key={phase} className={STEPS[active].phase === phase ? "is-on" : ""} style={{ "--c": color }}>{phase}</li>
+            ))}
+          </ul>
         </div>
 
-        {/* ── Dot grid ── */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[1]"
-          aria-hidden="true"
-          style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)", backgroundSize: "26px 26px" }}
-        />
+        <div className="ag-rm__frame" ref={frameRef}>
+          <div className="ag-rm__bar" aria-hidden="true"><i style={{ transform: `scaleX(${p})` }} /></div>
 
-        {/* ── Header ── */}
-        <div className="relative z-10 flex flex-col items-center mb-8">
-          <p className="font-mono2 text-[11px] tracking-[0.22em] uppercase text-black mb-3 flex items-center gap-3">
-            <span className="block w-8 h-px bg-black" />
-            IT Services Process
-            <span className="block w-8 h-px bg-black/75" />
-          </p>
-          <h1 className="mb-2 text-5xl font-extrabold leading-tight tracking-tight text-center text-white md:text-6xl">
-            Working <em className="not-italic grad-text">Roadmap</em>
-          </h1>
-        </div>
-
-        {/* ── Phase legend ── */}
-        <div className="relative z-10 flex flex-wrap justify-center gap-4 mb-7">
-          {Object.entries(PHASES).map(([phase, color]) => (
-            <div key={phase} className="flex items-center gap-2 font-mono2 text-[10px] tracking-widest text-white/40 uppercase">
-              <span className="flex-shrink-0 w-2 h-2 rounded-full" style={{ background: color }} />
-              {phase}
-            </div>
-          ))}
-        </div>
-
-        {/* ── Roadmap frame ── */}
-        <div
-          className="relative z-10 w-full max-w-5xl overflow-hidden border rounded-3xl border-white/10"
-          style={{
-            background: "rgba(6,6,26,0.55)",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          {/* GRID BACKGROUND */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(255,255,255,0.05) 3px, transparent 3px),
-                linear-gradient(90deg, rgba(255,255,255,0.05) 3px, transparent 3px)
-              `,
-              backgroundSize: "60px 60px",
-              opacity: 0.3,
-            }}
-          />
-
-          {/* CENTER GLOW */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: `radial-gradient(circle at center, rgba(96,220,239,.15) 0%, rgba(96,220,239,.08) 30%, transparent 70%)`
-            }}
-          />
-
-          {/* scroll area */}
-          <div
-            ref={scrollRef}
-            className="no-scrollbar overflow-x-auto overflow-y-hidden relative"
-            style={{ height: TRACK_HEIGHT }}
-          >
-            <div className="relative h-full" style={{ minWidth: TRACK_W }}>
-
-              {/* ── Week labels ── */}
+          <div className="ag-rm__aurora" aria-hidden="true"><span /><span /></div>
+          {/* dot field that slides slower than the cards (depth effect) */}
+          <div className="ag-rm__field" aria-hidden="true" style={{ backgroundPositionX: `${-offset * 0.35}px` }} />
+          {/* large name of the current phase, fading from one to the next */}
+          <div className="ag-rm__mark" aria-hidden="true">
+            {Object.entries(PHASES).map(([phase, color]) => (
+              <span key={phase} className={STEPS[active].phase === phase ? "is-on" : ""} style={{ "--c": color }}>
+                {phase}
+              </span>
+            ))}
+          </div>
+          {/* small lights slowly rising, like ideas moving through the process */}
+          <div className="ag-rm__sparks" aria-hidden="true">
+            {SPARKS.map((k, i) => (
+              <i key={i} style={{ left: `${k.x}%`, animationDelay: `${k.d}s`, animationDuration: `${k.t}s`, "--s": `${k.s}px` }} />
+            ))}
+          </div>
+          <div className="ag-rm__track" style={{ height: view.trackH }}>
+            <div
+              className="ag-rm__canvas"
+              style={{ width: TRACK_W, height: view.trackH, transform: `translate3d(${-offset}px,0,0)` }}
+            >
               {STEPS.map((s, i) => (
-                <span
-                  key={i}
-                  className="absolute top-5 font-mono2 text-[10px] tracking-widest text-white whitespace-nowrap"
-                  style={{ left: i * COL_W + 62 }}
-                >
+                <span key={i} className={`ag-rm__week ${i === active ? "is-on" : ""}`} style={{ left: cardLeft(i) }}>
                   {s.week}
                 </span>
               ))}
 
-              {/* ── Progress bar ── */}
-              <div
-                className="absolute top-0 z-0"
-                style={{
-                  width: `${progress * TRACK_W}px`,
-                  height: "3px",
-                  background: "linear-gradient(90deg,#38BDF8,#60dcef,#ffffff)",
-                  boxShadow: "0 0 30px rgba(96,220,239,.9)",
-                  borderRadius: "999px",
-                  transition: "width .4s ease",
-                }}
-              />
-
-              {/* ══════════════════════════════════════
-                  CONNECTOR SVG LAYER
-                  Renders cubic-bezier paths between
-                  every pair of adjacent cards.
-              ══════════════════════════════════════ */}
-              <svg
-                className="connector-svg"
-                style={{ minWidth: TRACK_W, height: TRACK_HEIGHT }}
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  {/* Arrow marker for connector ends */}
-                  <marker
-                    id="conn-arrow"
-                    viewBox="0 0 10 10"
-                    refX="7" refY="5"
-                    markerWidth="5" markerHeight="5"
-                    orient="auto-start-reverse"
-                  >
-                    <path d="M2 2L8 5L2 8" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </marker>
-
-                  {/* Per-step colored arrow markers */}
-                  {STEPS.map((s, i) => (
-                    <marker
-                      key={i}
-                      id={`arr-${i}`}
-                      viewBox="0 0 10 10"
-                      refX="7" refY="5"
-                      markerWidth="5" markerHeight="5"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M2 2L8 5L2 8" fill="none" stroke={s.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </marker>
-                  ))}
-                </defs>
-
-                {STEPS.slice(0, -1).map((sA, i) => {
-                  const sB = STEPS[i + 1];
-                  const isActive = activeStep > i;
-                  const isNext = activeStep === i;
-                  const isHovA = hovered === i;
-                  const isHovB = hovered === i + 1;
-                  const isHighlighted = isHovA || isHovB;
-
-                  // Card centre Y values (vertical midpoint of each card)
-                  const aCardLeft = cardLeft(i);
-                  const bCardLeft = cardLeft(i + 1);
-                  const aCardTopCenter = cardTopPx(i);
-                  const bCardTopCenter = cardTopPx(i + 1);
-
-                  // Exit point: right-centre of card A
-                  const aX = aCardLeft + CARD_W;
-                  const aY = aCardTopCenter;
-
-                  // Entry point: left-centre of card B
-                  const bX = bCardLeft;
-                  const bY = bCardTopCenter;
-
-                  const dx = bX - aX;
-                  const cpOffset = Math.min(dx * 0.52, 90);
-
-                  const pathD = `M ${aX} ${aY} C ${aX + cpOffset} ${aY}, ${bX - cpOffset} ${bY}, ${bX} ${bY}`;
-
-                  // Colour: use sA's colour for the connector
-                  const strokeColor = isActive
-                    ? sA.color
-                    : isHighlighted
-                    ? `${sA.color}99`
-                    : "rgba(255,255,255,0.15)";
-
-                  const strokeW = isActive ? 2 : isHighlighted ? 1.5 : 1;
-
+              {/* each connector draws in once the roadmap has passed it */}
+              <svg className="ag-rm__lines" width={TRACK_W} height={view.trackH} aria-hidden="true">
+                {STEPS.slice(0, -1).map((s, i) => {
+                  const d = connector(i);
                   return (
                     <g key={i}>
-                      {/* Ghost / base track */}
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke="rgba(255,255,255,0.07)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-
-                      {/* Active / coloured connector */}
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke={strokeColor}
-                        strokeWidth={strokeW}
-                        strokeLinecap="round"
-                        strokeDasharray={isNext ? "8 6" : isActive ? "none" : "4 6"}
-                        className={isNext ? "conn-active" : ""}
-                        markerEnd={isActive ? `url(#arr-${i})` : "url(#conn-arrow)"}
-                        style={{
-                          transition: "stroke 0.4s ease, stroke-width 0.3s ease",
-                          filter: isActive ? `drop-shadow(0 0 4px ${sA.glow})` : "none",
-                        }}
-                      />
-
-                      {/* Dot at the exit point of each card */}
-                      <circle
-                        cx={aX}
-                        cy={aY}
-                        r={isActive ? 4 : 3}
-                        fill={isActive ? sA.color : "rgba(255,255,255,0.25)"}
-                        className={isNext ? "conn-dot-pulse" : ""}
-                        style={{
-                          transition: "fill 0.4s ease, r 0.3s ease",
-                          filter: isActive ? `drop-shadow(0 0 5px ${sA.glow})` : "none",
-                        }}
-                      />
-
-                      {/* Dot at the entry point of each card */}
-                      {i === STEPS.length - 2 && (
-                        <circle
-                          cx={bX}
-                          cy={bY}
-                          r={isActive ? 4 : 3}
-                          fill={isActive ? sB.color : "rgba(255,255,255,0.25)"}
-                          style={{ transition: "fill 0.4s ease" }}
-                        />
+                      <path d={d} className="ag-rm__ghost" />
+                      <path d={d} pathLength="1" className={`ag-rm__line ${i < active ? "is-done" : ""}`} style={{ stroke: s.color }} />
+                      {i === active && (
+                        <>
+                          {/* the path ahead pulses gently, a light travels along it */}
+                          <path d={d} className="ag-rm__ahead" style={{ stroke: s.color }} />
+                          <circle r="4" className="ag-rm__runner" style={{ fill: s.color }}>
+                            <animateMotion dur="2.6s" repeatCount="indefinite" path={d} />
+                          </circle>
+                        </>
                       )}
                     </g>
                   );
                 })}
               </svg>
-              {/* ══════════════════════════════════════ */}
 
-              {/* ── Step cards ── */}
-              {STEPS.map((s, i) => (
-                <div
-                  key={i}
-                  className="absolute z-10"
-                  style={{ left: cardLeft(i), top: `${s.top}%`, transform: "translateY(-50%)" }}
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered(null)}
-                >
+              {STEPS.map((s, i) => {
+                const open = hovered === i || (hovered === null && i === active);
+                return (
                   <div
-                    className="rm-card roadmap-card relative rounded-[18px] overflow-hidden cursor-pointer"
-                    style={{
-                      width: hovered === i ? CARD_W_HOVERED : CARD_W,
-                      padding: "14px 15px",
-                      background: hovered === i ? s.bg : "rgba(255,255,255,0.05)",
-                      border:
-                        activeStep === i
-                          ? `2px solid ${s.color}`
-                          : `1px solid ${hovered === i ? s.border : "rgba(255,255,255,0.1)"}`,
-                      boxShadow:
-                        activeStep === i
-                          ? `0 0 35px ${s.glow}`
-                          : hovered === i
-                          ? `0 24px 60px rgba(0,0,0,0.5), 0 0 40px ${s.glow}`
-                          : "none",
-                      backdropFilter: "blur(20px)",
-                    }}
+                    key={i}
+                    className={`ag-rm__card ${i === active ? "is-active" : ""} ${open ? "is-open" : ""}`}
+                    style={{ left: cardLeft(i), top: `${s.top}%`, width: CARD_W, "--c": s.color }}
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
+                    onClick={() => goTo(i)}
                   >
-                    {/* glass sheen */}
-                    <div className="absolute inset-0 rounded-[18px] pointer-events-none"
-                      style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 55%)" }} />
-
-                    {/* top accent bar */}
-                    <div className="absolute top-0 left-4 right-4 h-[2px] rounded-b-sm"
-                      style={{
-                        background: `linear-gradient(90deg, ${s.color}, transparent)`,
-                        opacity: hovered === i ? 1 : 0.5,
-                        boxShadow: hovered === i ? `0 0 12px 2px ${s.glow}` : "none",
-                      }} />
-
-                    {/* glow blob */}
-                    {hovered === i && (
-                      <div className="absolute rounded-full pointer-events-none -inset-8 -z-10 blur-3xl opacity-20"
-                        style={{ background: s.glow }} />
-                    )}
-
-                    {/* ── Left edge connector port indicator ── */}
-                    {i > 0 && (
-                      <div
-                        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[6px] w-3 h-3 rounded-full border-2"
-                        style={{
-                          borderColor: s.color,
-                          background: activeStep >= i ? s.color : "rgba(6,6,26,0.8)",
-                          boxShadow: activeStep >= i ? `0 0 8px ${s.glow}` : "none",
-                          transition: "background 0.4s ease, box-shadow 0.4s ease",
-                          zIndex: 20,
-                        }}
-                      />
-                    )}
-
-                    {/* ── Right edge connector port indicator ── */}
-                    {i < STEPS.length - 1 && (
-                      <div
-                        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[6px] w-3 h-3 rounded-full border-2"
-                        style={{
-                          borderColor: s.color,
-                          background: activeStep > i ? s.color : "rgba(6,6,26,0.8)",
-                          boxShadow: activeStep > i ? `0 0 8px ${s.glow}` : "none",
-                          transition: "background 0.4s ease, box-shadow 0.4s ease",
-                          zIndex: 20,
-                        }}
-                      />
-                    )}
-
-                    {/* icon */}
-                    <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 flex-shrink-0"
-                      style={{
-                        background: s.bg,
-                        border: `1px solid ${s.border}`,
-                        color: s.color,
-                        boxShadow:
-                          activeStep === i
-                            ? `0 0 25px ${s.glow}`
-                            : hovered === i
-                            ? `0 0 14px 3px ${s.glow}`
-                            : "none",
-                        transform: activeStep === i ? "scale(1.12)" : "scale(1)",
-                        transition: "all .35s ease",
-                      }}
-                    >
-                      {s.icon}
-                    </div>
-
-                    <p className="font-mono2 text-[9px] tracking-[0.16em] uppercase mb-1" style={{ color: s.color }}>
-                      {s.phase}
-                    </p>
-                    <p className="font-syne text-[13px] font-bold text-white leading-snug whitespace-pre-line">
-                      {s.title}
-                    </p>
-
-                    {/* expand on hover */}
-                    <div className={`card-expand${hovered === i ? " open" : ""}`} style={{ marginTop: hovered === i ? 10 : 0 }}>
+                    {/* icon and heading share one row; the connector meets this row */}
+                    <div className="ag-rm__top">
+                      <span className="ag-rm__icon">{s.icon}</span>
                       <div>
-                        <p className="font-mono2 text-[10.5px] leading-relaxed text-white/95 mb-2.5 pt-1">
-                          {s.desc}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {s.tags.map(t => (
-                            <span key={t} className="font-mono2 text-[9px] px-2 py-[3px] rounded-full text-white/85 border border-white/10"
-                              style={{ background: "rgba(255,255,255,0.04)" }}>
-                              {t}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="ag-rm__phase">{s.phase}</p>
+                        <h3>{s.title}</h3>
                       </div>
                     </div>
+                    <div className="ag-rm__more">
+                      <div><p>{s.desc}</p></div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
-          {/* scroll hint */}
-          <div className="absolute bottom-3.5 right-4 font-mono2 text-[14px] tracking-widest text-white flex items-center gap-1.5 z-20 pointer-events-none">
-            <svg width="13" height="9" viewBox="0 0 13 9" fill="none">
-              <path d="M1 4.5h11M7.5 1l4 3.5-4 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            scroll to explore
+          <div className="ag-rm__controls" aria-hidden="true">
+            <span><b>{String(active + 1).padStart(2, "0")}</b> / {String(STEPS.length).padStart(2, "0")}</span>
+            <span className="ag-rm__hint">{p < 1 ? "Scroll ↓" : "Done ✓"}</span>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

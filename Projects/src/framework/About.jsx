@@ -1,228 +1,176 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
-const departments = [
+// Visitor picks a business problem; the card shows how SESS solves it.
+// (The full service list lives in the Services section below.)
+const PROBLEMS = [
   {
-    title: "Manufacturing & Products",
-    body: "Comprehensive manufacturing solutions, industrial products, production support, and quality-driven delivery for diverse industries.",
+    ask: "Too many customer enquiries",
+    service: "AI Agents",
+    icon: <path d="M12 8V4H8M4 12h16v8H4zM9 16h.01M15 16h.01M2 14v4m20-4v4" />,
+    how: "An AI agent answers WhatsApp and website chats 24/7, books appointments and passes hot leads to your team.",
+    win: "Replies in seconds, day and night",
+    color: "#8b5cf6",
   },
   {
-    title: "PLC Programming",
-    body: "Advanced PLC programming, industrial automation, HMI development, SCADA integration, and machine control systems.",
+    ask: "Billing & stock are scattered",
+    service: "ERP Software",
+    icon: <path d="M3 3v18h18M7 15l4-4 3 3 5-6" />,
+    how: "One ERP for sales, purchase, stock, GST billing and reports, set up and trained by our team.",
+    win: "The whole business on one dashboard",
+    color: "#0ea5e9",
   },
   {
-    title: "Product Design",
-    body: "Innovative product design services including concept development, 3D modeling, prototyping, and engineering solutions.",
+    ask: "Work still runs on Excel & paper",
+    service: "Custom Software",
+    icon: <path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14" />,
+    how: "Software built around the way you already work, so data is entered once and reports make themselves.",
+    win: "Hours of manual work saved every week",
+    color: "#6366f1",
+  },
+  {
+    ask: "Customers can't find us online",
+    service: "Website + SEO",
+    icon: <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.3-4.3M8 11h6m-3-3v6" />,
+    how: "A fast, mobile-friendly website, tuned for Google so you show up when people nearby search.",
+    win: "Found when customers are searching",
+    color: "#22c55e",
+  },
+  {
+    ask: "Need more leads & repeat sales",
+    service: "Marketing, SMS & Email",
+    icon: <path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Zm13-3a5 5 0 0 1 0 8" />,
+    how: "Ads, social media and bulk SMS & email campaigns that bring new customers and bring old ones back.",
+    win: "A steady flow of enquiries",
+    color: "#ec4899",
+  },
+  {
+    ask: "We want our own app",
+    service: "Mobile Apps",
+    icon: <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4 17h2" />,
+    how: "Android and iOS apps for your customers or staff, designed, built and published to the stores.",
+    win: "Your business in every pocket",
+    color: "#0284c7",
   },
 ];
 
-const typingWords = ["WEB Development", "App Development", "UI/UX", "Personal Branding", "Graphic Design", "Digital Marketing"];
+const PROBLEM_MS = 5000;
 
 export default function HeroSection() {
-  const [current, setCurrent] = useState(0);
-  const [typedText, setTypedText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [pick, setPick] = useState(0);
+  const [chosen, setChosen] = useState(false); // stops the auto tour once the visitor picks
+  const leftRef = useRef(null);
 
-  // Auto-advance testimonials
+  // Problems take a slow tour on their own until the visitor picks one;
+  // after that the answer stays put so it can be read calmly.
   useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrent((prev) => (prev + 1) % departments.length);
-  }, 5000);
-
-  return () => clearInterval(interval);
-}, []);
-
-  // Typing animation
-  useEffect(() => {
-    const word = typingWords[wordIndex];
-    let timeout;
-    if (!isDeleting && typedText.length < word.length) {
-      timeout = setTimeout(() => setTypedText(word.slice(0, typedText.length + 1)), 100);
-    } else if (!isDeleting && typedText.length === word.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 1500);
-    } else if (isDeleting && typedText.length > 0) {
-      timeout = setTimeout(() => setTypedText(word.slice(0, typedText.length - 1)), 60);
-    } else if (isDeleting && typedText.length === 0) {
-      setIsDeleting(false);
-      setWordIndex((prev) => (prev + 1) % typingWords.length);
+    if (chosen) return;
+    const id = setTimeout(() => setPick((p) => (p + 1) % PROBLEMS.length), PROBLEM_MS);
+    return () => clearTimeout(id);
+  }, [pick, chosen]);
+  const answerRef = useRef(null);
+  const choose = (i) => {
+    setPick(i);
+    setChosen(true);
+    // on phones the answer sits below the list, so bring it into view
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      setTimeout(() => answerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
     }
-    return () => clearTimeout(timeout);
-  }, [typedText, isDeleting, wordIndex]);
+  };
+
+  // Soft light that follows the mouse over the gradient card
+  const onMove = (e) => {
+    const el = leftRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--cx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--cy", `${e.clientY - r.top}px`);
+  };
 
   return (
-    <div
-      style={{ fontFamily: "'Inter', 'Syne', sans-serif",
-        background: "linear-gradient(180deg, #d5c5ff 10%, #d5c5ff 25%, #f0e6ff 55%, #ffffff 100%)",
-       }}
-      className="flex items-center justify-center w-full px-4 py-8 "
-    >
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@700;800&display=swap"
-        rel="stylesheet"
-      />
-
-      <div className="flex flex-col w-full max-w-6xl gap-4 md:flex-row">
+    <section className="ag-need">
+      <div className="ag-need__inner">
         {/* LEFT CARD */}
-        <div
-          className="flex-1 rounded-2xl p-10 flex flex-col justify-center relative overflow-hidden min-h-[320px]"
-          style={{
-            background: "linear-gradient(135deg, #3b9eff 0%, #5b6eee 50%, #a259f7 100%)",
-          }}
-        >
-          {/* Grid overlay */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
+        <div className="ag-need__main" ref={leftRef} onPointerMove={onMove}>
+          <div className="ag-need__shine" aria-hidden="true" />
+          <span className="ag-need__ring" aria-hidden="true" />
 
-          <div className="relative z-10">
-            <h2
-              className="mb-3 font-black leading-tight text-white uppercase"
-              style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", letterSpacing: "-0.01em" }}
-            >
-              What Do You Need Today?
-            </h2>
+          <header className="ag-need__head">
+            <p className="ag-need__kicker">Let&rsquo;s build something</p>
+            <h2 className="ag-need__title">What do you need today?</h2>
+            <p className="ag-need__sub">Choose the problem your business faces. We&rsquo;ll show you the right solution.</p>
+          </header>
 
-            {/* Typing text with outline effect */}
-            <div
-              className="mb-4 font-black tracking-widest uppercase"
-              style={{
-                fontSize: "clamp(1.4rem, 3.5vw, 2.2rem)",
-                color: "transparent",
-                WebkitTextStroke: "2px rgba(255,255,255,0.85)",
-                minHeight: "2.5rem",
-                letterSpacing: "0.08em",
-              }}
-            >
-              {typedText}
-              <span
-                className="inline-block w-0.5 h-8 bg-white/80 ml-1 align-middle"
-                style={{ animation: "blink 1s step-end infinite" }}
-              />
-            </div>
-
-            <p className="mb-8 text-base font-normal text-white/90">
-              No contract. Fixed monthly price. No hassle
-            </p>
-
-            <div className="flex items-center gap-6">
-              <a
-                href="/#/contact"
-                className="px-8 py-3 text-sm font-bold tracking-widest text-gray-900 uppercase transition-colors bg-white rounded-md hover:bg-gray-100"
-                style={{ letterSpacing: "0.12em" }}
-              >
-                Get Started
-              </a>
-
-              {/* Chat bubble icon */}
-              <div className="relative">
-                <div
-                  className="flex items-center justify-center w-16 h-16 rounded-full"
-                  style={{ background: "rgba(100,180,255,0.7)" }}
-                >
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
-                  </svg>
-                </div>
-                {/* Tail */}
-                <div
-                  className="absolute w-6 h-6 rounded-full -bottom-3 left-4"
-                  style={{ background: "rgba(80,160,240,0.6)" }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT CARD – Testimonials */}
-        {/* RIGHT CARD – Other Departments */}
-        <div
-          className="relative flex flex-col justify-between w-full p-10 overflow-hidden md:w-[420px] lg:w-[460px] rounded-2xl"
-          style={{
-            background: "#1a2332",
-            minHeight: "420px",
-          }}
-        >
-          {/* Grid overlay */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-          />
-
-          <div className="relative z-10 flex flex-col justify-between h-full">
-            <div>
-              <span
-                className="inline-block px-4 py-2 mb-5 text-xs font-bold tracking-widest text-white uppercase rounded-full"
-                style={{
-                  background: "rgba(255,255,255,0.08)",
-                }}
-              >
-                Other Departments
-              </span>
-
-              <h3
-                className="mb-5 text-3xl font-bold text-white"
-                style={{ lineHeight: "38px" }}
-              >
-                {departments[current].title}
-              </h3>
-
-              <div className="min-h-[140px]">
-                <p
-                  className="text-base leading-relaxed"
-                  style={{ color: "#D2D7DD" }}
-                >
-                  {departments[current].body}
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <a
-                href="https://sess.co.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-8 py-3 text-sm font-bold tracking-widest text-gray-900 uppercase transition-all bg-white rounded-md hover:bg-gray-100"
-              >
-                Learn More
-              </a>
-
-              <div className="flex gap-2 mt-8">
-                {departments.map((_, i) => (
+          <div className="ag-need__steps">
+            {/* step 1: the visitor's problem */}
+            <div className="ag-need__step">
+              <p className="ag-need__step-label"><b>1</b> Your challenge</p>
+              <div className="ag-need__asks" role="tablist" aria-label="Business challenges">
+                {PROBLEMS.map((pr, i) => (
                   <button
-                    key={i}
-                    onClick={() => setCurrent(i)}
-                    className="transition-all duration-300 rounded-full"
-                    style={{
-                      width: i === current ? "28px" : "20px",
-                      height: "4px",
-                      background: i === current ? "#ffffff" : "#4a5568",
-                      border: "none",
-                      cursor: "pointer",
-                      padding: 0,
-                    }}
-                  />
+                    key={pr.ask}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === pick}
+                    className={`ag-need__ask ${i === pick ? "is-active" : ""}`}
+                    onClick={() => choose(i)}
+                  >
+                    <span className="ag-need__radio" aria-hidden="true" />
+                    {pr.ask}
+                    <span className="ag-need__go" aria-hidden="true">→</span>
+                    {i === pick && !chosen && (
+                      <i key={pick} className="ag-need__ask-timer" style={{ animationDuration: `${PROBLEM_MS}ms` }} />
+                    )}
+                  </button>
                 ))}
               </div>
             </div>
+
+            {/* step 2: how SESS solves it */}
+            <div className="ag-need__step">
+              <p className="ag-need__step-label"><b>2</b> Our solution</p>
+              <div className="ag-need__answer" aria-live="polite" ref={answerRef}>
+                <div className="ag-need__fixes">
+                  {PROBLEMS.map((pr, i) => (
+                    <div
+                      key={pr.ask}
+                      className={`ag-need__fix ${i === pick ? "is-active" : ""}`}
+                      aria-hidden={i !== pick}
+                      style={{ "--c": pr.color }}
+                    >
+                      <div className="ag-need__fix-top">
+                        <span className="ag-need__fix-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{pr.icon}</svg>
+                        </span>
+                        <h3>{pr.service}</h3>
+                      </div>
+                      <p className="ag-need__fix-how">{pr.how}</p>
+                      <p className="ag-need__fix-win"><span aria-hidden="true">✓</span>{pr.win}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="ag-need__ctas">
+                  <Link to="/contact" className="ag-need__btn">
+                    Get started <span aria-hidden="true">→</span>
+                  </Link>
+                  <a
+                    className="ag-need__chat"
+                    href="https://wa.me/917548873688"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Chat with us on WhatsApp"
+                  >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <style>{`
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-      `}</style>
-    </div>
+      </div>
+    </section>
   );
 }
