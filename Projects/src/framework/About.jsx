@@ -111,6 +111,8 @@ export default function HeroSection() {
                     key={pr.ask}
                     type="button"
                     role="tab"
+                    id={`need-tab-${i}`}
+                    aria-controls="need-answer"
                     aria-selected={i === pick}
                     className={`ag-need__ask ${i === pick ? "is-active" : ""}`}
                     onClick={() => choose(i)}
@@ -129,7 +131,7 @@ export default function HeroSection() {
             {/* step 2: how SESS solves it */}
             <div className="ag-need__step">
               <p className="ag-need__step-label"><b>2</b> Our solution</p>
-              <div className="ag-need__answer" aria-live="polite" ref={answerRef}>
+              <div className="ag-need__answer" id="need-answer" role="tabpanel" aria-labelledby={`need-tab-${pick}`} aria-live="polite" ref={answerRef}>
                 <div className="ag-need__fixes">
                   {PROBLEMS.map((pr, i) => (
                     <div

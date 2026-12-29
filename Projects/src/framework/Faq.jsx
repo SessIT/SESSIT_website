@@ -57,13 +57,14 @@ export default function Faq() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`faq-${i}`}
+                  id={`faq-q-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
                   <span className="ag-faq__num">{String(i + 1).padStart(2, "0")}</span>
                   <span className="ag-faq__q">{f.q}</span>
                   <span className="ag-faq__plus" aria-hidden="true" />
                 </button>
-                <div className="ag-faq__a" id={`faq-${i}`} role="region">
+                <div className="ag-faq__a" id={`faq-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
                   <div><p>{f.a}</p></div>
                 </div>
               </li>

@@ -19,7 +19,7 @@ export default function OfficeMap() {
         referrerPolicy="no-referrer-when-downgrade"
       />
       <div className="ag-map__card">
-        <span className="ag-map__pin" aria-hidden="true"><img src={logoImg} alt="" /></span>
+        <span className="ag-map__pin" aria-hidden="true"><img src={logoImg} alt="" width="271" height="260" /></span>
         <div>
           <small>Visit our office</small>
           <p>{ADDRESS}</p>

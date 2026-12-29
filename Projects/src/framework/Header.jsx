@@ -97,7 +97,7 @@ export default function Header() {
       <header className={`ag-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="ag-header__inner">
           <button type="button" className="ag-header__logo" aria-label="SESS home" onClick={() => goTo("top")}>
-            <img src={logo} alt="SESS" />
+            <img src={logo} alt="SESS" width="570" height="93" />
           </button>
 
           <nav className="ag-header__nav" aria-label="Main" ref={navRef}>

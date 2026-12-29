@@ -129,7 +129,7 @@ export default function Footer() {
         <div className="ag-foot__bento">
           <div className="ag-fcard ag-fcard--brand" onPointerMove={onCard}>
             <div className="ag-foot__logo">
-              <img src={logoImg} alt="" />
+              <img src={logoImg} alt="" width="271" height="260" />
               <strong>SESS IT</strong>
             </div>
             <p>An AI-first IT team in Chennai. AI agents, ERP, software, websites, apps and marketing for growing businesses.</p>

@@ -172,8 +172,8 @@ export default function Contact() {
             </label>
 
             <div className="ag-ct__field">
-              <span>When do you want to start?</span>
-              <div className="ag-ct__pills" role="radiogroup">
+              <span id="ct-start">When do you want to start?</span>
+              <div className="ag-ct__pills" role="radiogroup" aria-labelledby="ct-start">
                 {STARTS.map((s) => (
                   <button type="button" key={s} role="radio" aria-checked={form.start === s} className={form.start === s ? "is-on" : ""} onClick={() => pick("start", s)}>{s}</button>
                 ))}
@@ -181,8 +181,8 @@ export default function Contact() {
             </div>
 
             <div className="ag-ct__field">
-              <span>How should we reach you?</span>
-              <div className="ag-ct__pills" role="radiogroup">
+              <span id="ct-method">How should we reach you?</span>
+              <div className="ag-ct__pills" role="radiogroup" aria-labelledby="ct-method">
                 {METHODS.map((m) => (
                   <button type="button" key={m} role="radio" aria-checked={form.contactMethod === m} className={form.contactMethod === m ? "is-on" : ""} onClick={() => pick("contactMethod", m)}>{m}</button>
                 ))}

@@ -540,7 +540,7 @@ function SocialIllustration() {
               width: 40, height: 40, borderRadius: "50%",
               background: "linear-gradient(135deg,#8b5cf6,#ec4899)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 13, color: "white",
+              fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 13, color: "white",
               border: "2px solid rgba(139,92,246,0.5)",
             }}>PD</div>
             {/* verified */}
@@ -555,7 +555,7 @@ function SocialIllustration() {
             </div>
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 11, color: "rgba(255,255,255,0.92)" }}>Sess IT</div>
+            <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 600, fontSize: 11, color: "rgba(255,255,255,0.92)" }}>Sess IT</div>
             <div style={{ fontSize: 9, color: "rgba(167,139,250,0.75)", marginTop: 2 }}>@sesschennai · 2m ago</div>
           </div>
           <div style={{
@@ -602,7 +602,7 @@ function SocialIllustration() {
 
         {/* Insights */}
         <div style={{ padding: "10px 16px 12px" }}>
-          <div style={{ fontSize: 8, fontWeight: 600, letterSpacing: 1.5, color: "rgba(167,139,250,0.6)", marginBottom: 8, fontFamily: "'Syne',sans-serif" }}>INSIGHTS</div>
+          <div style={{ fontSize: 8, fontWeight: 600, letterSpacing: 1.5, color: "rgba(167,139,250,0.6)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>INSIGHTS</div>
           {barColors.map((b, i) => (
             <div key={i} style={{ marginBottom: 7 }}>
               <div style={{ height: 5, borderRadius: 3, background: "rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
@@ -639,7 +639,7 @@ function SocialIllustration() {
         }}
       >
         <div className="anim-blink" style={{ width: 6, height: 6, borderRadius: "50%", background: "#ef4444" }} />
-        <span style={{ fontSize: 9, fontWeight: 700, color: "rgba(239,68,68,0.9)", letterSpacing: 1.5, fontFamily: "'Syne',sans-serif" }}>LIVE</span>
+        <span style={{ fontSize: 9, fontWeight: 700, color: "rgba(239,68,68,0.9)", letterSpacing: 1.5, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>LIVE</span>
       </div>
     </div>
   );
@@ -802,7 +802,7 @@ function CommunicationIllustration() {
               <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
               <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
             </svg>
-            <span style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 9, letterSpacing: 2, color: "rgba(52,211,153,0.9)" }}>CAMPAIGN HUB</span>
+            <span style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 700, fontSize: 9, letterSpacing: 2, color: "rgba(52,211,153,0.9)" }}>CAMPAIGN HUB</span>
           </div>
           <div style={{ position: "relative" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -826,7 +826,7 @@ function CommunicationIllustration() {
                 {s.icon}
                 <span style={{ fontSize: 8, color: s.color, fontFamily: "'DM Sans'", opacity: 0.8 }}>{s.label}</span>
               </div>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 20, color: s.color, lineHeight: 1 }}>{s.value}</div>
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: 20, color: s.color, lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: 7, color: "rgba(255,255,255,0.35)", marginTop: 3, fontFamily: "'DM Sans'" }}>{s.sub}</div>
             </div>
           ))}
@@ -843,7 +843,7 @@ function CommunicationIllustration() {
               textAlign: "center",
             }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>{m.icon}</div>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 13, color: m.color, lineHeight: 1 }}>{m.value}</div>
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 700, fontSize: 13, color: m.color, lineHeight: 1 }}>{m.value}</div>
               <div style={{ fontSize: 6.5, color: "rgba(255,255,255,0.35)", marginTop: 3, fontFamily: "'DM Sans'" }}>{m.label}</div>
             </div>
           ))}
@@ -851,7 +851,7 @@ function CommunicationIllustration() {
 
         {/* Campaign list */}
         <div style={{ padding: "8px 12px 0" }}>
-          <div style={{ fontSize: 7.5, fontWeight: 700, letterSpacing: 1.8, color: "rgba(52,211,153,0.55)", marginBottom: 6, fontFamily: "'Syne',sans-serif" }}>ACTIVE CAMPAIGNS</div>
+          <div style={{ fontSize: 7.5, fontWeight: 700, letterSpacing: 1.8, color: "rgba(52,211,153,0.55)", marginBottom: 6, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>ACTIVE CAMPAIGNS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
             {campaigns.map((c, i) => (
               <div key={i} style={{
@@ -873,7 +873,7 @@ function CommunicationIllustration() {
                   <div style={{ fontSize: 7, color: "rgba(255,255,255,0.35)", marginTop: 1, fontFamily: "'DM Sans'" }}>{c.meta}</div>
                 </div>
                 <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <div style={{ fontSize: 9, fontWeight: 700, color: c.pctColor, fontFamily: "'Syne',sans-serif" }}>{c.progress}%</div>
+                  <div style={{ fontSize: 9, fontWeight: 700, color: c.pctColor, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{c.progress}%</div>
                   <div style={{ width: 36, height: 3, borderRadius: 2, background: "rgba(255,255,255,0.06)", marginTop: 3, overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${c.progress}%`, borderRadius: 2, background: c.gradient }} />
                   </div>
@@ -885,7 +885,7 @@ function CommunicationIllustration() {
 
         {/* Weekly chart */}
         <div style={{ padding: "8px 12px 10px", marginTop: "auto" }}>
-          {/* <div style={{ fontSize: 7.5, fontWeight: 700, letterSpacing: 1.8, color: "rgba(52,211,153,0.55)", marginBottom: 8, fontFamily: "'Syne',sans-serif" }}>WEEKLY PERFORMANCE</div> */}
+          {/* <div style={{ fontSize: 7.5, fontWeight: 700, letterSpacing: 1.8, color: "rgba(52,211,153,0.55)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>WEEKLY PERFORMANCE</div> */}
           <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 36 }}>
             {weekBars.map((h, i) => (
               <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
@@ -912,7 +912,7 @@ function CommunicationIllustration() {
             <svg width="10" height="9" viewBox="0 0 12 10" fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="1,5 4.5,8.5 11,2"/>
             </svg>
-            <span style={{ fontSize: 8, fontWeight: 700, color: "#34d399", letterSpacing: 0.5, fontFamily: "'Syne',sans-serif" }}>96.8% success rate</span>
+            <span style={{ fontSize: 8, fontWeight: 700, color: "#34d399", letterSpacing: 0.5, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>96.8% success rate</span>
           </div>
         </div>
       </div>
@@ -929,7 +929,7 @@ function CommunicationIllustration() {
         }}
       >
         <div className="anim-pulse" style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981" }} />
-        <span style={{ fontSize: 9, fontWeight: 700, color: "rgba(52,211,153,0.9)", letterSpacing: 1.5, fontFamily: "'Syne',sans-serif" }}>RUNNING</span>
+        <span style={{ fontSize: 9, fontWeight: 700, color: "rgba(52,211,153,0.9)", letterSpacing: 1.5, fontFamily: "'Plus Jakarta Sans',sans-serif" }}>RUNNING</span>
       </div>
     </div>
   );
@@ -1221,6 +1221,8 @@ export default function ExpertiseServices() {
               key={sv.title}
               type="button"
               role="tab"
+              id={`svc-tab-${i}`}
+              aria-controls={`svc-panel-${i}`}
               aria-selected={i === active}
               className={`ag-svc__tab ${i === active ? "is-active" : ""}`}
               style={{ "--item-accent": sv.accent }}
@@ -1249,6 +1251,8 @@ export default function ExpertiseServices() {
               <article
                 key={sv.title}
                 role="tabpanel"
+                id={`svc-panel-${i}`}
+                aria-labelledby={`svc-tab-${i}`}
                 className={`ag-svc__slide ${on ? "is-active" : ""}`}
                 aria-hidden={!on}
                 style={{ "--slide-accent": sv.accent }}
