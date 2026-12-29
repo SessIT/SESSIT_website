@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logoImg from "../assets/sess-logo.png";
 import pdf from "../assets/IT_Brouchure_compressed.pdf";
-import { scrollToId } from "./scrollTo";
+import { scrollToId, scrollToIdWhenReady } from "./scrollTo";
 
 const MAP_URL = "https://maps.app.goo.gl/odS8uhexwdionRs16";
 const WHATSAPP = "https://wa.me/917548873688";
@@ -43,7 +43,7 @@ export default function Footer() {
   const goTo = (id) => {
     if (pathname === "/" && scrollToId(id)) return;
     navigate("/");
-    setTimeout(() => scrollToId(id), 80);
+    setTimeout(() => scrollToIdWhenReady(id), 80);
   };
 
   // play the entrance once the dark part scrolls into view

@@ -3,6 +3,7 @@ import emailjs from "@emailjs/browser";
 import Header from "../framework/Header";
 import Footer from "../framework/Footer";
 import OfficeMap from "../framework/OfficeMap";
+import { setPageMeta } from "../framework/seo";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -54,7 +55,10 @@ export default function Contact() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Contact SESS IT | AI, ERP & Software Company in Chennai";
+    setPageMeta({
+      title: "Contact SESS IT | AI, ERP & Software Company in Chennai",
+      description: "Talk to SESS IT in Iyyappanthangal, Chennai about AI agents, ERP software, websites, mobile apps or digital marketing. Call or WhatsApp +91 75488 73688 or email itteam@sess.co.in.",
+    });
   }, []);
 
   const set = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));

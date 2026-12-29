@@ -141,9 +141,105 @@ const SPARKS = [
   { x: 81, d: -9, t: 14, s: 2 }, { x: 89, d: -5, t: 12, s: 3 }, { x: 95, d: -11, t: 15, s: 2 },
 ];
 
+/* Phones get a simple vertical timeline; wider screens get the pinned,
+   sideways-moving roadmap. */
+const PHONE = "(max-width: 720px)";
+
+export default function WorkingRoadmap() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const onChange = () => setPhone(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return phone ? <TimelineRoadmap /> : <PinnedRoadmap />;
+}
+
+/* Vertical timeline: the line fills as you scroll, steps slide in one by one. */
+function TimelineRoadmap() {
+  const listRef = useRef(null);
+  const fillRef = useRef(null);
+  const [seen, setSeen] = useState(() => new Set());
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const items = [...list.children];
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const i = Number(e.target.dataset.i);
+          setSeen((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+        });
+      },
+      { rootMargin: "0px 0px -15% 0px" }
+    );
+    items.forEach((el) => io.observe(el));
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      // line fills up to the middle of the screen
+      const r = list.getBoundingClientRect();
+      const mid = window.innerHeight * 0.55;
+      const f = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${f})`;
+      let c = 0;
+      items.forEach((el, i) => { if (el.getBoundingClientRect().top < mid) c = i; });
+      setCurrent(c);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+
+  return (
+    <section className="ag-rmv">
+      <div className="ag-rmv__head">
+        <p className="ag-eyebrow"><span className="ag-dot" /> IT services process</p>
+        <h2 className="ag-rm__title">Working <span className="ag-grad-text">Roadmap</span></h2>
+        <ul className="ag-rm__legend">
+          {Object.entries(PHASES).map(([phase, color]) => (
+            <li key={phase} className={STEPS[current].phase === phase ? "is-on" : ""} style={{ "--c": color }}>{phase}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="ag-rmv__body">
+        <span className="ag-rmv__rail" aria-hidden="true"><i ref={fillRef} /></span>
+        <ol className="ag-rmv__list" ref={listRef}>
+          {STEPS.map((st, i) => (
+            <li
+              key={st.week}
+              data-i={i}
+              className={`ag-rmv__item${seen.has(i) ? " is-in" : ""}${i === current ? " is-current" : ""}${i < current ? " is-done" : ""}`}
+              style={{ "--c": st.color }}
+            >
+              <span className="ag-rmv__dot" aria-hidden="true">{st.icon}</span>
+              <div className="ag-rmv__card">
+                <p className="ag-rmv__meta"><b>{st.week}</b> · {st.phase}</p>
+                <h3>{st.title.replace("\n", " ")}</h3>
+                <p className="ag-rmv__desc">{st.desc}</p>
+                <ul className="ag-rmv__tags">
+                  {st.tags.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 /* The section pins to the screen while the visitor scrolls down;
    that scrolling moves the roadmap from step 01 to step 09. */
-export default function WorkingRoadmap() {
+function PinnedRoadmap() {
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
   const [view, setView] = useState({ frameW: 1100, trackH: 520, winH: 900 });

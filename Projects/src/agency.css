@@ -541,7 +541,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.6vw, 1.4rem);
-  transform: perspective(1200px) rotateY(calc(var(--tx, 0) * 6deg)) rotateX(calc(var(--ty, 0) * -6deg));
+  /* 3D: the screens float in space, turned a little towards the copy,
+     and follow the mouse (variables set in Hero.jsx) */
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateY(calc(-12deg + var(--tx, 0) * 10deg)) rotateX(calc(7deg + var(--ty, 0) * -8deg));
   transition: transform 0.6s var(--ag-ease);
 }
 
@@ -2185,8 +2188,8 @@
 .ag-rm__hint { color: rgba(255, 255, 255, 0.6); animation: agNudge 1.8s ease-in-out infinite; }
 @keyframes agNudge { 0%, 100% { transform: none; } 50% { transform: translateY(2px); } }
 @media (max-width: 560px) {
-  .ag-rm__legend { gap: 0.15rem 0.3rem; }
-  .ag-rm__legend li { font-size: 0.6rem; }
+  .ag-rm__legend { gap: 0.35rem 0.4rem; flex-wrap: wrap; }
+  .ag-rm__legend li { font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ag-rm__sparks { display: none; }
@@ -3087,10 +3090,11 @@
 /* ── Floating WhatsApp button ── */
 .ag-fab {
   position: fixed;
-  right: clamp(1rem, 2.5vw, 1.75rem);
+  left: clamp(1rem, 2.5vw, 1.75rem); /* left side; the chatbot sits on the right */
   bottom: clamp(1rem, 2.5vw, 1.75rem);
   z-index: 60;
   display: flex;
+  flex-direction: row-reverse; /* tooltip to the right of the button */
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
@@ -3126,7 +3130,7 @@
   font: 600 0.85rem/1 var(--ag-body);
   box-shadow: 0 10px 30px -10px rgba(2, 8, 23, 0.5);
   opacity: 0;
-  transform: translateX(8px);
+  transform: translateX(-8px);
   transition: opacity 0.3s, transform 0.3s var(--ag-ease);
   pointer-events: none;
 }
@@ -3296,3 +3300,559 @@
   .ag-svc__dots i { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s var(--ag-ease), background 0.4s; }
   .ag-svc__dots i.is-active { width: 26px; background: var(--item-accent, #fff); }
 }
+
+/* placeholder while a lazily loaded part arrives (normally a split second) */
+.ag-loading { min-height: 100vh; background: var(--ag-bg); }
+.ag-loading--page { background: var(--ag-hero-bg); }
+
+/* ── Roadmap: vertical timeline for phones ── */
+.ag-rmv {
+  position: relative;
+  padding: 4rem var(--ag-pad) 4.5rem;
+  background: var(--ag-hero-bg);
+  color: var(--ag-text);
+  font-family: var(--ag-body);
+  overflow: hidden;
+}
+.ag-rmv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--ag-dots) 1.3px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(#000, transparent 70%);
+  mask-image: linear-gradient(#000, transparent 70%);
+  pointer-events: none;
+}
+.ag-rmv__head { position: relative; margin-bottom: 2rem; }
+.ag-rmv__body { position: relative; }
+.ag-rmv__rail { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: var(--ag-line); }
+.ag-rmv__rail i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#38bdf8, #c084fc 35%, #f472b6 60%, #34d399);
+  transform: scaleY(0);
+  transform-origin: top;
+  box-shadow: 0 0 10px rgba(129, 140, 248, 0.6);
+}
+.ag-rmv__list { position: relative; display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.ag-rmv__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 0.6s var(--ag-ease), transform 0.6s var(--ag-ease);
+}
+.ag-rmv__item.is-in { opacity: 1; transform: none; }
+.ag-rmv__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: var(--ag-surface);
+  color: var(--c);
+  transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+}
+.ag-rmv__dot svg { width: 20px; height: 20px; }
+.ag-rmv__item.is-done .ag-rmv__dot,
+.ag-rmv__item.is-current .ag-rmv__dot { background: var(--c); color: #fff; }
+.ag-rmv__item.is-current .ag-rmv__dot { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent); }
+.ag-rmv__card {
+  padding: 1rem 1.05rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ag-line);
+  background: var(--ag-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.ag-rmv__item.is-current .ag-rmv__card { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 16px 36px -22px var(--c); }
+.ag-rmv__meta { margin: 0 0 0.3rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ag-muted); }
+.ag-rmv__meta b { color: var(--c); }
+.ag-rmv__card h3 { margin: 0 0 0.45rem; font: 700 1.05rem/1.3 var(--ag-display); }
+.ag-rmv__desc { margin: 0 0 0.7rem; font-size: 0.88rem; line-height: 1.6; color: var(--ag-muted); }
+.ag-rmv__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.ag-rmv__tags li {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: var(--c);
+  font: 600 0.7rem/1 var(--ag-body);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-rmv__item { opacity: 1; transform: none; transition: none; }
+  .ag-rmv__item.is-current .ag-rmv__dot { animation: none; }
+}
+
+/* ── SESS Assistant chatbot (bottom-right) ── */
+.ag-bot {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 61;
+  font-family: var(--ag-body);
+}
+.ag-bot__launcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ag-grad);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 14px 34px -10px var(--ag-glow), 0 0 0 4px color-mix(in srgb, var(--ag-accent) 18%, transparent);
+  transition: transform 0.35s var(--ag-ease);
+  animation: agFadeUp 0.6s var(--ag-ease) 1.4s both;
+}
+.ag-bot__launcher:hover { transform: scale(1.06); }
+.ag-bot__launcher svg { position: absolute; transition: opacity 0.25s, transform 0.35s var(--ag-ease); }
+.ag-bot__ic-close { opacity: 0; transform: rotate(-90deg); }
+.ag-bot.is-open .ag-bot__ic-chat { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.ag-bot.is-open .ag-bot__ic-close { opacity: 1; transform: none; }
+
+/* little "Need help?" bubble */
+.ag-bot__nudge {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--ag-surface);
+  box-shadow: 0 12px 30px -12px rgba(2, 8, 23, 0.55);
+  white-space: nowrap;
+  animation: agFadeUp 0.45s var(--ag-ease) both;
+}
+.ag-bot__nudge button { border: 0; background: none; color: var(--ag-text); cursor: pointer; font: 600 0.85rem/1 var(--ag-body); padding: 0.45rem 0.5rem; }
+.ag-bot__nudge .ag-bot__nudge-x { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; color: var(--ag-muted); font-size: 0.7rem; }
+.ag-bot__nudge .ag-bot__nudge-x:hover { background: var(--ag-line); }
+
+/* chat window */
+.ag-bot__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.9rem);
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 2rem));
+  height: min(560px, calc(100vh - 8rem));
+  border-radius: 1.4rem;
+  border: 1px solid var(--ag-line);
+  background: var(--ag-surface);
+  box-shadow: 0 30px 70px -24px rgba(2, 8, 23, 0.65);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.3s, transform 0.35s var(--ag-ease), visibility 0s linear 0.35s;
+}
+.ag-bot.is-open .ag-bot__panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.35s var(--ag-ease), visibility 0s; }
+.ag-bot__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 0.9rem 0.9rem 1rem;
+  background: var(--ag-grad);
+  color: #fff;
+}
+.ag-bot__head > div { flex: 1; min-width: 0; }
+.ag-bot__head strong { display: block; font: 700 0.98rem/1.2 var(--ag-display); }
+.ag-bot__head small { display: flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; opacity: 0.9; }
+.ag-bot__head small i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3); }
+.ag-bot__avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); font: 800 0.85rem/1 var(--ag-display); }
+.ag-bot__icon-btn { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.15); color: #fff; cursor: pointer; font-size: 0.95rem; transition: background 0.25s; }
+.ag-bot__icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+.ag-bot__log { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
+.ag-bot__row { display: flex; flex-direction: column; gap: 0.4rem; animation: agFadeUp 0.35s var(--ag-ease) both; }
+.ag-bot__row--me { align-items: flex-end; }
+.ag-bot__row--bot { align-items: flex-start; }
+.ag-bot__msg { max-width: 85%; margin: 0; padding: 0.6rem 0.8rem; border-radius: 1rem; font-size: 0.88rem; line-height: 1.5; white-space: pre-line; }
+.ag-bot__msg--bot { background: var(--ag-card-bg); border: 1px solid var(--ag-line); color: var(--ag-text); border-bottom-left-radius: 0.3rem; }
+.ag-bot__msg--me { background: var(--ag-grad); color: #fff; border-bottom-right-radius: 0.3rem; }
+.ag-bot__typing { display: flex; gap: 4px; padding: 0.75rem 0.85rem; }
+.ag-bot__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ag-muted); animation: agTyping 1s infinite; }
+.ag-bot__typing i:nth-child(2) { animation-delay: 0.15s; }
+.ag-bot__typing i:nth-child(3) { animation-delay: 0.3s; }
+.ag-bot__wa {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #fff;
+  font: 700 0.82rem/1 var(--ag-body);
+  text-decoration: none;
+  transition: transform 0.25s var(--ag-ease);
+}
+.ag-bot__wa:hover { transform: translateY(-2px); }
+.ag-bot__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem; animation: agFadeUp 0.35s var(--ag-ease) both; }
+.ag-bot__chips button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ag-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ag-text);
+  font: 600 0.78rem/1.1 var(--ag-body);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+.ag-bot__chips button:hover { border-color: var(--ag-accent); }
+.ag-bot__chips button.is-main { background: var(--ag-grad); border-color: transparent; color: #fff; }
+.ag-bot__status { margin: 0; font-size: 0.78rem; color: var(--ag-muted); }
+
+.ag-bot__form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--ag-line); }
+.ag-bot__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ag-line);
+  border-radius: 999px;
+  background: var(--ag-card-bg);
+  color: var(--ag-text);
+  font: 500 0.9rem/1.2 var(--ag-body);
+  outline: none;
+}
+.ag-bot__form input:focus { border-color: var(--ag-accent); }
+.ag-bot__form input:disabled { opacity: 0.6; }
+.ag-bot__form button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ag-grad);
+  color: #fff;
+  cursor: pointer;
+}
+.ag-bot__form button:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 520px) {
+  .ag-bot__launcher { width: 54px; height: 54px; }
+  /* chat fills most of the phone screen */
+  .ag-bot__panel { position: fixed; right: 0.75rem; left: 0.75rem; bottom: 5.25rem; width: auto; height: min(560px, calc(100dvh - 7rem)); }
+  .ag-bot__msg { font-size: 0.9rem; }
+  .ag-bot__form input { font-size: 16px; } /* stops iPhone zooming in */
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-bot__launcher, .ag-bot__row, .ag-bot__chips, .ag-bot__nudge { animation: none; }
+}
+
+/* ── Hero "Ask SESS AI" box (opens the chatbot) ── */
+.ag-ask .ag-ai__head > div { flex: 1; }
+.ag-ask__badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #22c55e 16%, transparent);
+  color: #22c55e;
+  font: 700 0.68rem/1 var(--ag-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ag-ask__title { margin: 0.9rem 0 0.6rem; font: 700 1.05rem/1.3 var(--ag-display); color: var(--ag-text); }
+.ag-ask__form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  border: 1px solid var(--ag-line);
+  border-radius: 999px;
+  background: var(--ag-card-bg);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.ag-ask__form:focus-within { border-color: var(--ag-accent); box-shadow: 0 0 0 4px var(--ag-glow); }
+.ag-ask__field { position: relative; flex: 1; min-width: 0; }
+.ag-ask__field input {
+  width: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--ag-text);
+  font: 500 0.92rem/1.4 var(--ag-body);
+  padding: 0.45rem 0;
+}
+/* typed example shown while the box is empty */
+.ag-ask__ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--ag-muted);
+  font: 500 0.92rem/1.4 var(--ag-body);
+  pointer-events: none;
+}
+.ag-ask__caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; background: var(--ag-accent); animation: agBlink 1s steps(1) infinite; }
+.ag-ask__form button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ag-grad);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s var(--ag-ease);
+}
+.ag-ask__form button:hover { transform: scale(1.07) rotate(-8deg); }
+.ag-ask__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.ag-ask__chips button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ag-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ag-text);
+  font: 600 0.76rem/1.2 var(--ag-body);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.ag-ask__chips button span { display: inline-block; transition: transform 0.25s var(--ag-ease); }
+.ag-ask__chips button:hover { border-color: var(--ag-accent); background: color-mix(in srgb, var(--ag-accent) 10%, transparent); }
+.ag-ask__chips button:hover span { transform: translateX(3px); }
+@media (max-width: 520px) {
+  .ag-ask__field input { font-size: 16px; } /* stops iPhone zooming in */
+}
+
+/* ── Hero 2040: 3D AI core, floor grid, floating screens ── */
+.ag-hero__core { position: absolute; inset: 0; pointer-events: none; }
+.ag-hero__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  perspective: 520px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 45%, #000 80%, transparent);
+}
+.ag-hero__floor i {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 0;
+  height: 220%;
+  transform: rotateX(74deg);
+  transform-origin: top;
+  background-image:
+    linear-gradient(90deg, rgba(56, 189, 248, 0.28) 1px, transparent 1px),
+    linear-gradient(rgba(129, 140, 248, 0.28) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: agFloor 2.6s linear infinite;
+}
+:root[data-theme="light"] .ag-hero__floor i {
+  background-image:
+    linear-gradient(90deg, rgba(14, 116, 220, 0.18) 1px, transparent 1px),
+    linear-gradient(rgba(99, 102, 241, 0.18) 1px, transparent 1px);
+}
+@keyframes agFloor { to { background-position: 0 56px; } }
+
+/* each screen sits at its own depth; the hover lift keeps that depth */
+.ag-scr { --z: 30px; translate: 0 0 var(--z); }
+.ag-scr:nth-child(1) { --z: 46px; }
+.ag-scr:nth-child(2) { --z: 78px; }
+.ag-scr:nth-child(3) { --z: 18px; }
+.ag-scr:nth-child(4) { --z: 58px; }
+.ag-scr:hover { translate: 0 -5px calc(var(--z) + 24px); }
+/* glass edge light, brighter on the side facing the light */
+.ag-scr::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 40%, transparent 70%, rgba(56, 189, 248, 0.08));
+  pointer-events: none;
+}
+/* the Ask box floats just in front of the floor */
+.ag-ask {
+  transform: perspective(1100px) rotateY(calc(-8deg + var(--tx, 0) * 6deg)) rotateX(calc(4deg + var(--ty, 0) * -4deg));
+  transition: transform 0.6s var(--ag-ease);
+}
+
+@media (max-width: 900px) {
+  /* phones: flatter, so the screens stay easy to read */
+  .ag-hero__cards { transform: perspective(900px) rotateX(6deg); }
+  .ag-scr, .ag-scr:nth-child(n) { --z: 0px; }
+  .ag-ask { transform: none; }
+  .ag-hero__floor { height: 26%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-hero__floor i { animation: none; }
+}
+
+/* ── 3D tilt on cards (rotate set by Tilt3D.jsx) ── */
+.ag-why__grid, .ag-grp__cards, .ag-foot__bento, .ag-ct__channels, .ag-rmv__list { perspective: 1000px; }
+
+/* ══ 2050 design layer (Fx2050.jsx) ══ */
+
+/* 1. holographic glass edge: a thin rainbow rim that slowly turns, and
+      gathers where the mouse is */
+@property --ha { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ag-grp__card, .ag-faq__item, .ag-ct__channel, .ag-rmv__card, .ag-need__fix { position: relative; isolation: isolate; }
+.ag-grp__card::before, .ag-faq__item::before, .ag-ct__channel::before, .ag-rmv__card::before, .ag-need__fix::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(160px circle at var(--hx, 50%) var(--hy, 0%), rgba(255, 255, 255, 0.85), transparent 65%),
+    conic-gradient(from var(--ha), #22d3ee, #818cf8, #f472b6, #fbbf24, #34d399, #22d3ee);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.28;
+  animation: agHolo 9s linear infinite;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ag-grp__card:hover::before, .ag-faq__item:hover::before, .ag-faq__item.is-open::before,
+.ag-ct__channel:hover::before, .ag-rmv__card:hover::before, .ag-rmv__item.is-current .ag-rmv__card::before,
+.ag-need__fix:hover::before { opacity: 0.95; }
+:root[data-theme="light"] .ag-grp__card::before, :root[data-theme="light"] .ag-faq__item::before,
+:root[data-theme="light"] .ag-ct__channel::before, :root[data-theme="light"] .ag-rmv__card::before { opacity: 0.4; }
+@keyframes agHolo { to { --ha: 360deg; } }
+
+/* 3. soft cursor ring (the normal cursor stays) */
+.ag-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
+  pointer-events: none;
+  transition: width 0.25s var(--ag-ease), height 0.25s var(--ag-ease), margin 0.25s var(--ag-ease), border-color 0.25s, background 0.25s, opacity 0.25s;
+}
+.ag-cursor.is-hot {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: rgba(167, 139, 250, 0.8);
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.16), transparent 70%);
+}
+.ag-cursor.is-text { opacity: 0; }
+.ag-cursor.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+:root[data-theme="light"] .ag-cursor { border-color: rgba(14, 116, 220, 0.5); }
+/* magnetic buttons ease back when the mouse leaves */
+.ag-btn, .ag-bot__launcher, .ag-fab__btn, .ag-header__cta { transition-property: transform, translate, background, box-shadow, color, border-color, opacity; }
+
+/* 4. light trail on the left edge */
+.ag-trail {
+  position: fixed;
+  left: 14px;
+  top: 22vh;
+  bottom: 22vh;
+  z-index: 55;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.16);
+  pointer-events: none;
+}
+.ag-trail__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#22d3ee, #818cf8 50%, #f472b6);
+  transform: scaleY(0);
+  transform-origin: top;
+  box-shadow: 0 0 10px rgba(129, 140, 248, 0.7);
+}
+.ag-trail__head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p, 0) * 100%);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35), 0 0 16px 4px rgba(56, 189, 248, 0.7);
+}
+.ag-trail__marks i {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.45);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.ag-trail__marks i.is-on { background: #a5b4fc; box-shadow: 0 0 8px rgba(165, 180, 252, 0.9); }
+:root[data-theme="light"] .ag-trail { background: rgba(15, 23, 42, 0.1); }
+:root[data-theme="light"] .ag-trail__head { background: #4f46e5; }
+
+@media (max-width: 900px) {
+  .ag-trail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-grp__card::before, .ag-faq__item::before, .ag-ct__channel::before, .ag-rmv__card::before, .ag-need__fix::before { animation: none; }
+}
+
+/* ── Hero, calmer: the 3D core is the one big visual ── */
+.ag-hero__stage {
+  height: clamp(250px, 38vh, 360px);
+  pointer-events: none;
+}
+/* the Ask box overlaps the bottom of the core a little, for depth */
+.ag-hero__visual .ag-ask { position: relative; margin-top: -2.5rem; }
+.ag-hero__lead { max-width: 34rem; }
+@media (max-width: 1100px) {
+  .ag-hero__stage { height: 260px; }
+}
+@media (max-width: 720px) {
+  .ag-hero__stage { height: 230px; }
+  .ag-hero__visual .ag-ask { margin-top: -1.5rem; }
+}
+
+/* section headings: a calm rise-and-focus the first time they appear (Fx2050.jsx) */
+.ag-hreveal {
+  opacity: 0;
+  translate: 0 18px;
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ag-ease), translate 0.9s var(--ag-ease), filter 0.9s var(--ag-ease);
+}
+.ag-hreveal.is-in { opacity: 1; translate: 0 0; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ag-hreveal { opacity: 1; translate: none; filter: none; transition: none; }
+}
+
+/* FAQ and SESS Group read as two clear sections:
+   FAQ sits on a lighter band, SESS Group switches to a centred, stacked layout */
+.ag-faq {
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgba(56, 189, 248, 0.07), transparent 70%),
+    var(--ag-surface);
+  border-top: 1px solid var(--ag-line);
+  border-bottom: 1px solid var(--ag-line);
+}
+.ag-grp { border-top: 0; }
+.ag-grp__inner { grid-template-columns: 1fr; gap: clamp(1.75rem, 3vw, 2.5rem); max-width: 1100px; }
+.ag-grp__head { text-align: center; max-width: 40rem; margin: 0 auto; }
+.ag-grp__head .ag-eyebrow { justify-content: center; }

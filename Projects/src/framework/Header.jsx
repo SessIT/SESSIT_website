@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/sess_logo_white.png";
-import { scrollToId } from "./scrollTo";
+import { scrollToId, scrollToIdWhenReady } from "./scrollTo";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
@@ -33,7 +33,7 @@ export default function Header() {
     setOpen(false);
     if (pathname === "/" && scrollToId(id)) return;
     navigate("/");
-    setTimeout(() => scrollToId(id), 80);
+    setTimeout(() => scrollToIdWhenReady(id), 80);
   };
 
   const NavItem = ({ item, className }) => {

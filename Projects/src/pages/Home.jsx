@@ -1,13 +1,14 @@
-  import React, { useEffect } from "react";
+  import React, { Suspense, lazy, useEffect } from "react";
   import Header from "../framework/Header";
   import Hero from "../framework/Hero";
   import About from "../framework/About";
-  import Services from "../framework/Service";
-  import Languages from "../framework/Languages";
   import Footer from "../framework/Footer";
-  import Workflow from "../framework/Workflow";
-  import Faq from "../framework/Faq";
-  import SessGroup from "../framework/SessGroup";
+  import { setPageMeta } from "../framework/seo";
+import useReveal from "../framework/useReveal";
+
+  // lower sections load as their own file, right after the first screen
+  const loadBelowFold = () => import("../framework/BelowFold");
+  const BelowFold = lazy(loadBelowFold);
 
   // const BUBBLES = Array.from({ length: 22 }, (_, i) => ({
   //   id: i,
@@ -122,29 +123,18 @@
 
   const Home = () => {
     useEffect(() => {
-      document.title = "SESS IT | AI Agents, ERP Software & Web Development in Chennai";
+      setPageMeta({
+        title: "SESS IT | AI Agents, ERP Software & Web Development in Chennai",
+        description: "SESS IT is an AI-first IT company in Chennai. We build AI agents, ERP software, custom software, websites and mobile apps, plus digital marketing, SEO and bulk SMS & email. No contract, fixed monthly price.",
+      });
     }, []);
 
+    useReveal();
+
+    // fetch the lower sections as soon as the first screen is up
     useEffect(() => {
-      const targets = document.querySelectorAll("main > section, main > div");
-      if (!targets.length) return;
-
-      targets.forEach((target) => target.classList.add("reveal-ready"));
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -40px" }
-      );
-
-      targets.forEach((target) => observer.observe(target));
-      return () => observer.disconnect();
+      const id = setTimeout(loadBelowFold, 300);
+      return () => clearTimeout(id);
     }, []);
 
     return (
@@ -158,11 +148,9 @@
         >
           <Hero />
           <div id="about"><About /></div>
-          <div id="services"><Services /></div>
-          <Languages />
-          <div id="process"><Workflow /></div>
-          <Faq />
-          <SessGroup />
+          <Suspense fallback={<div className="ag-loading" aria-hidden="true" />}>
+            <BelowFold />
+          </Suspense>
         </main>
 
         <Footer />

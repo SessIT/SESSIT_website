@@ -168,9 +168,17 @@ main > div {
   position: relative;
 }
 
+/* cut off anything that pokes out sideways (e.g. a section mid 3D tip-in),
+   so the page never scrolls left-right. "clip" keeps the sticky roadmap working. */
+main {
+  overflow-x: clip;
+}
+
 .reveal-ready {
   opacity: 0;
-  transform: translateY(24px);
+  /* sections rise and tip forward into place (3D) */
+  transform: perspective(1400px) rotateX(8deg) translateY(40px);
+  transform-origin: 50% 0;
   transition:
     opacity 750ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1);
